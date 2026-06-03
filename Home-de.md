@@ -1,36 +1,50 @@
 # dansal Wiki
 
-Willkommen im dansal Wiki! dansal ist ein umfassendes Kalender- und Event-Management-System mit leistungsstarken Importfunktionen.
+Willkommen im dansal Wiki! dansal ist ein umfassendes Kalender- und Event-Management-System mit leistungsstarken Importfunktionen. Merkmale des Kalenders:
+- Darstellung auf einer Karte
+- Umfangreiche Details konfigurierbar:
+-- Gestaffelte Eintrittspreise
+-- Typ (Ball, Workshop, Festival)
+-- Tanzstil (Balfolk, Tango, Salsa etc.)
+-- Mitbringbuffet oder Restaurant / Getränkeverkauf oder eigene Getränke
+- Veranstaltungsorte lassen sich separat verwalten und sind in den Veranstaltungen sichtbar:
+-- Parkplätze
+-- Tanzboden
+-- Barrierefreiheit
+-- Koordinaten
+- Schwarzes Brett für Mitfahrgelegenheiten / Tickettausch / Lost & Found etc.
 
 ## Importmöglichkeiten
 
-dansal unterstützt mehrere Importmethoden, um Ihre Events in das System zu bringen:
+dansal unterstützt mehrere Importmethoden, um Tanzveranstaltungen in das System zu bringen:
 
-### 1. iCal-Import
+### 1. Fetch-Quellen von bestehenden Kalendern
+- Persistente externe Kalender-Feeds, z.B. eigener Webkalender mit iCal-Link
+- Geplante automatische Importe
+- Typ-Auto-Erkennung (ical/folkdance-json)
+- Organisations- und Tag-Zuweisung
+- Manuelle Trigger-Fähigkeit
+
+### 2. iCal-Import einzelner Veranstaltungen
 - Standard-`.ics`-Datei-Upload über API
 - Automatische Feldzuordnung (SUMMARY → Titel, DTSTART → Startzeit, etc.)
-- RRULE-Unterstützung für wiederkehrende Events
 - Organisator-Erkennung und Organisationserstellung
 - Bildanhang-Handhabung
 
-### 2. Folkdance.json-Import
+### 3. Manuelles Anlegen
+- Schnelles Erstellen mit Vorlagen
+
+### 3. Folkdance.json-Import
 - Spezialisiertes Format für Folktanz-Events
 - Automatische Typenerkennung über HEAD-Anfrage
 - Tag- und Organisationszuweisung
 - Massenimport-Fähigkeit
 
-### 3. API-basierter Import
+### 4. API-basierter Import
 - JSON-Erstellung einzelner Events
 - JSON-Event-Serien (geteilter Titel/Ort, mehrere Daten)
 - Massen-JSON-Array-Upload
 - Automatische Deduplizierung über UID
-
-### 4. Fetch-Quellen
-- Persistente externe Kalender-Feeds
-- Geplante automatische Importe
-- Typ-Auto-Erkennung (ical/folkdance-json)
-- Organisations- und Tag-Zuweisung
-- Manuelle Trigger-Fähigkeit
 
 ## Schnellstart
 
