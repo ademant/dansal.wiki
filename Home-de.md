@@ -68,10 +68,12 @@ Zur Vermeidung von Spam wird die hinterlegte E-Mail-Adresse verifiziert. Damit i
 Wenn jemand auf diese Nachricht antworten möchte, muss auch eine E-Mail-Adresse hinterlegt werden mit einem Text. Nach Überprüfung der E-Mail-Adresse wird die Nachricht mit E-Mail-Adresse an den Verfasser weitergeleitet, damit beide außerhalb des System sich absprechen können. Die Nachricht der Antwort wird nicht gespeichert.
 
 ## Für Veranstalter
+### Importmöglichkeiten
 Liegt bereits eine eigene Webseite vor, worüber Veranstaltungen über iCal verfügbar sind, können die Veranstaltungen automatisiert eingebunden werden. Durch Zuweisung des Links zu einem Veranstaltungsort und zu Vorlagen lassen sich Veranstaltungsdaten zufügen, die in iCal nicht dargestellt werden können. Beispielsweise gestaffelte Eintrittspreise, Zeitpläne aus Workshop vor dem Ball oder ob Getränke mitgebracht werden dürfen.
 
 Wird die Veranstaltung geändert, z.B. neuer Titel oder Beschreibung, müssen diese nur auf der eigenen Webseite aktualisiert werden. Die Änderungen werden dann automatisch übernommen (zu bestimmten Zeiten).
 
+### Direkte Eingabe
 Unabhängig davon lassen sich Veranstaltungen auch direkt eingeben. Verwaltet werden Veranstaltungsorte separat, so dass bei regelmäßigen Veranstaltungen nur noch wenige Informationen eingetragen werden müssen, wie Datum / Uhrzeit und Beschreibung.
 
 Eine Veranstaltung kann ein Ball, Workshop oder Festival sein. Workshop sind eigenständige Lernangebote ohne anschließendem Ball. Tanzeinführungen vor einem Ball können im Zeitplan explizit ausgewiesen werden. Zudem kann noch hinterlegt werden, ob die Veranstaltung im Freien (Open-Air) stattfindet. Neben den üblichen Informationen wie Titel, Beschreibung und Datum/Uhrzeit lassen sich noch folgende Informationen einpflegen:
@@ -85,8 +87,17 @@ Eine Veranstaltung kann ein Ball, Workshop oder Festival sein. Workshop sind eig
 - Tanboden, wie Parkett oder Gras
 - Detailierter Zeitplan
 
+### Vorlagen
 Diese Angaben können als Vorlage für andere Veranstaltungen gespeichert werden. Neue Veranstaltungen können dann mit dieser Vorlage vorausgefüllt werden. Oder es lassen sich bestehende Veranstaltungen klonen. In beiden Fällen wird das Datum nicht übernommen und muss aktiv gesetzt werden.
 
+### Veranstaltungsorte
+Eigenschaften des Ortes werden getrennt verwaltet und können von verschiedenen Organisatoren für unterschiedliche Veranstaltungen übernommen werden.
+
+Kerneigenschaft eines Veranstaltungsortes ist neben der Adresse die Koordinaten. Damit kann der Ort auf der Karte dargestellt werden.
+
+Zusätzlich lässt sich die Barrierefreiheit definieren. Diese kann für eine Veranstaltung geändert werden. Wenn der Raum selbst nicht für Rollstuhlfahrer zugänglich ist, die Veranstaltung aber im Innenhof stattfindet, wo Rollstuhlfahrer teilnehmen können.
+
+Ebenso kann angegeben werden, ob Parkplätze zu dem Ort vorhanden sind, ob diese kostenpflichtig oder frei zugänglich sind. Und die Eigenschaft des Tanzbodens kann ausgewählt werden.
 ## Schnellstart
 
 1. **Organisation einrichten**: Erstellen oder importieren Sie Ihr Organisationsprofil
