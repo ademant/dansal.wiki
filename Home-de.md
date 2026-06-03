@@ -8,10 +8,10 @@ Willkommen im dansal Wiki! dansal ist ein umfassendes Kalender- und Event-Manage
   - Tanzstil (Balfolk, Tango, Salsa etc.)
   - Mitbringbuffet oder Restaurant / Getränkeverkauf oder eigene Getränke
 - Veranstaltungsorte lassen sich separat verwalten und sind in den Veranstaltungen sichtbar:
--- Parkplätze
--- Tanzboden
--- Barrierefreiheit
--- Koordinaten
+  - Parkplätze
+  - Tanzboden
+  - Barrierefreiheit
+  - Koordinaten
 - Schwarzes Brett für Mitfahrgelegenheiten / Tickettausch / Lost & Found etc.
 
 ## Importmöglichkeiten
