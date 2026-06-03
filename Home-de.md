@@ -3,10 +3,10 @@
 Willkommen im dansal Wiki! dansal ist ein umfassendes Kalender- und Event-Management-System mit leistungsstarken Importfunktionen. Merkmale des Kalenders:
 - Darstellung auf einer Karte
 - Umfangreiche Details konfigurierbar:
- * Gestaffelte Eintrittspreise
- * Typ (Ball, Workshop, Festival)
- * Tanzstil (Balfolk, Tango, Salsa etc.)
- * Mitbringbuffet oder Restaurant / Getränkeverkauf oder eigene Getränke
+ - Gestaffelte Eintrittspreise
+ - Typ (Ball, Workshop, Festival)
+ - Tanzstil (Balfolk, Tango, Salsa etc.)
+ - Mitbringbuffet oder Restaurant / Getränkeverkauf oder eigene Getränke
 - Veranstaltungsorte lassen sich separat verwalten und sind in den Veranstaltungen sichtbar:
 -- Parkplätze
 -- Tanzboden
