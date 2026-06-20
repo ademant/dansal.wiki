@@ -34,6 +34,8 @@ Benutzer, die Veranstaltungen verwalten möchten, haben mehrere Möglichkeiten z
 
 Nur mit einem Passkey ist es möglich, Veranstaltungen ohne E-Mail-Adresse oder Anzeigename zu verwalten.
 
+> 📱 **Biometrische Anmeldung (Fingerabdruck/Face ID)**: Auf dem Smartphone nutzt ein Passkey automatisch den biometrischen Sensor deines Geräts. Beim Erstellen oder Verwenden eines Passkeys fragt dein Betriebssystem nach Fingerabdruck, Gesichtserkennung oder Geräte-PIN – dansal selbst sieht oder speichert dabei niemals biometrische Daten, sondern nur den daraus erzeugten kryptografischen Schlüssel.
+
 ## 👤 Kontotypen & Rollen
 
 | Rolle | Berechtigungen |
