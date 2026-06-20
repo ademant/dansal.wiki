@@ -1,55 +1,41 @@
-# dansal Wiki
+# dansal – Veranstaltungsplattform für Tanzgemeinschaften
 
-Welcome to the dansal wiki! dansal is a comprehensive calendar and event management system with powerful import capabilities.
+**dansal** ist eine Open-Source-Kalender- und Veranstaltungsplattform für Tanzgemeinschaften – von Bal-folk und Fest-noz über Tango bis hin zu Salsa-Festivals und Workshops.
 
-## Import Capabilities
+## Was kann dansal?
 
-dansal supports multiple import methods to get your events into the system:
+- 📅 **Veranstaltungen verwalten**: Bälle, Workshops, Festivals und Kombinationen davon, inklusive mehrtägiger Veranstaltungen und Zeitpläne mit mehreren Räumen
+- 🗺️ **Interaktive Karte**: Alle kommenden Veranstaltungen auf einer Karte mit Geodaten
+- 🔄 **Automatischer Import**: Veranstaltungen können automatisch aus iCal- oder JSON-Feeds importiert werden
+- 🌐 **Fediverse-Anbindung**: Veranstaltungen werden automatisch über ActivityPub veröffentlicht (Mastodon & Co.)
+- 🌍 **Mehrsprachigkeit**: Die Oberfläche ist in 8 Sprachen verfügbar
+- 🔐 **Rollenbasierte Zugriffsrechte**: Administrator, Publisher, Benutzer und Besucher haben unterschiedliche Rechte
+- 📌 **Community-Pinnwand**: Mitfahrgelegenheiten, Unterkünfte und Ticketbörse direkt an jeder Veranstaltung
 
-### 1. iCal Import
-- Standard `.ics` file upload via API
-- Automatic field mapping (SUMMARY → title, DTSTART → start_time, etc.)
-- RRULE support for recurring events
-- Organizer detection and organization creation
-- Image attachment handling
+## Für wen ist diese Dokumentation?
 
-### 2. Folkdance.json Import
-- Specialized format for folk dance events
-- Automatic type detection via HEAD request
-- Tag and organization assignment
-- Bulk import capability
+| Zielgruppe | Beschreibung | Seite |
+|---|---|---|
+| **Besucher** | Veranstaltungen finden, Karte nutzen, Pinnwand verwenden | [Besucher](Besucher) |
+| **Angemeldete Benutzer** | Veranstaltungen, Orte, Organisationen und Musiker anlegen und verwalten | [Benutzer](Benutzer) |
+| **Systemadministratoren** | Installation, Konfiguration, Wartung und Fehlerbehebung | [Benutzer/Administration](Benutzer/Administration) |
 
-### 3. API-Based Import
-- JSON single event creation
-- JSON event series (shared title/location, multiple dates)
-- Bulk JSON array upload
-- Automatic deduplication via UID
+## Rollenübersicht
 
-### 4. Fetch Sources
-- Persistent external calendar feeds
-- Scheduled automatic imports
-- Type auto-detection (ical/folkdance-json)
-- Organization and tag assignment
-- Manual trigger capability
+| Rolle | Berechtigungen |
+|---|---|
+| **Besucher** (nicht angemeldet) | Veranstaltungen ansehen, Pinnwand-Einträge erstellen (mit Verifizierung) |
+| **Benutzer** | Veranstaltungen, Orte, Organisationen und Musiker für die eigene Organisation anlegen und verwalten |
+| **Publisher** | Veranstaltungen, Orte und Musiker erstellen/bearbeiten (Dienstkonto, z. B. für automatisierte Importe) |
+| **Administrator** | Voller Zugriff auf alle Funktionen und Einstellungen der Instanz |
 
-## Quick Start
+## Datenschutz
 
-1. **Set up your organization**: Create or import your organization profile
-2. **Import events**: Use one of the import methods above
-3. **Configure notifications**: Set up email, Telegram, or Matrix alerts
-4. **Publish events**: Make events visible to the public
+dansal speichert grundsätzlich keine personenbezogenen Daten. Für Besucher werden keine Daten gespeichert – Cookies werden nur verwendet, um die gewählte Anzeigesprache zu merken. Für bestimmte Aktionen (z. B. Pinnwand-Beiträge) ist eine Verifizierung per E-Mail oder Telegram erforderlich, um Missbrauch zu verhindern. Hierzu sollten anonymisierte E-Mail-Adressen verwendet werden. Diese Kontaktdaten werden mit Löschen des Pinnwandeintrag automatisch gelöscht.
 
-## Key Features
+## Weitere Informationen
 
-- Multi-channel notifications (email, Telegram, Matrix)
-- Role-based access control (admin, user, publisher, viewer)
-- Geospatial event discovery
-- ActivityPub federation support
-- Comprehensive admin CLI tools
-- Multi-language interface (8 languages)
+- **Fehler melden**: [GitHub Issues](https://github.com/ademant/dansal/issues)
+- **Quellcode**: Dieses Repository
+- **Lizenz**: MIT
 
-## Getting Help
-
-- Check the [API Documentation](API.md) for technical details
-- Use `dansal_admin help` for CLI commands
-- Review the [admin documentation](dansal_admin.md) for setup instructions
