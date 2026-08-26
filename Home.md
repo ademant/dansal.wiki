@@ -31,7 +31,12 @@
 
 ## Datenschutz
 
-dansal speichert grundsätzlich keine personenbezogenen Daten. Für Besucher werden keine Daten gespeichert – Cookies werden nur verwendet, um die gewählte Anzeigesprache zu merken. Für bestimmte Aktionen (z. B. Pinnwand-Beiträge) ist eine Verifizierung per E-Mail oder Telegram erforderlich, um Missbrauch zu verhindern. Hierzu sollten anonymisierte E-Mail-Adressen verwendet werden. Diese Kontaktdaten werden mit Löschen des Pinnwandeintrag automatisch gelöscht.
+dansal speichert grundsätzlich keine personenbezogenen Daten. 
+
+Ausnahmen:
+* Cookies werden nur verwendet, um die Sprache zu speichern.
+* E-Mail-Adressen werden für einzelne Aktionen verifiziert, um Spam zu vermeiden. Die E-Mail-Adresse wird sofort nach Verifizierung gelöscht.
+* Zur Nutzung der Pinnwand wird die E-Mail-Adresse so lange gespeichert, wie der Eintrag vorhanden ist. Die Einträge sind bezogen auf eine Veranstaltung und werden nach der Veranstaltung (3 Tage als Regel; Lost&Found bis 30 Tage nach der Veranstaltung) gelöscht.
 
 ## Weitere Informationen
 
