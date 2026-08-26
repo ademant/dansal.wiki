@@ -4,6 +4,8 @@ Willkommen bei dansal! Dieser Leitfaden hilft dir, Tanzveranstaltungen zu finden
 
 Deine Privatsphäre wird respektiert: Es werden keine persönlichen Daten gespeichert. Cookies werden nur verwendet, wenn du die Anzeigesprache änderst. Für manche Aktionen ist die Verifizierung einer E-Mail-Adresse oder eines Telegram-Kontos nötig, um Missbrauch zu vermeiden.
 
+**Wichtig**: Bitte klärt im Zweifel vorher, ob die Veranstaltung tatsächlich stattfindet. Diese Seite kopiert Veranstaltungen und es kann nicht sichergestellt werden, dass Absagen rechtzeitig hier veröffentlicht werden.
+
 ## 🗺️ Veranstaltungen durchsuchen
 
 ### Interaktive Karte
