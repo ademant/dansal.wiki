@@ -50,11 +50,17 @@ Auf der Seite „Organisationen“ (`/organizations`) findest du eine Übersicht
 Auch ohne Benutzerkonto kannst du eine fehlende Veranstaltung vorschlagen, damit sie auf dansal erscheint.
 
 **So funktioniert's:**
-1. Über „Veranstaltung vorschlagen“ in der Navigation die Seite `/events/suggest` öffnen
-2. Entweder das Formular von Hand ausfüllen (Titel, Beschreibung, Datum/Uhrzeit, Ort, Tags, Tänze, Speisen/Getränke, Link, E-Mail-Adresse) oder eine `.ics`-/`.json`-Datei hochladen, deren Termine zur Vorschau eingelesen werden
-3. Vorschlag absenden
-4. Falls die Instanz E-Mail-Versand eingerichtet hat, erhältst du einen Bestätigungslink per E-Mail; erst nach dem Klick wird der Vorschlag an die Administratoren weitergeleitet. Ist kein E-Mail-Versand eingerichtet, werden die Administratoren direkt benachrichtigt
-5. Ein Administrator prüft den Vorschlag und veröffentlicht ihn – bis dahin ist die Veranstaltung **nicht öffentlich sichtbar**
+1. Oben links im Menu „Veranstaltung vorschlagen“ öffnen
+2. Es erscheint ein Formular mit verschiedenen Seiten, um einzelne Details der Veranstaltung abzufragen. Es kann im oberen Bereich ein Link zu einer iCal-Eintrag auf einer anderen Seite ausgewählt werden. Die dort enthaltenen Informationen werden vorausgefüllt.
+3. Auf der ersten Seite werden Titel, Art der Veranstaltung und Tanzstil eingetragen. Auch Musiker und Tanzanleiter können ausgewählt werden.
+4. Auf der zweiten Seite wird das Datum und Uhrzeit der Veranstaltung eingetragen. Auch der Eintritt kann festgelegt werden, ob dies kostenlos/Spendenbasiert/Festpreis ist. Mit "Verschiedene Preise" kann eine Tabelle angelegt werden, z.B. Normaler Preis / ermäßigt.
+5. Auf der dritten Seite wird der Raum festgelegt. Über Ort suchen sollte die Adresse und Ort eingegeben werden; mit "Suchen" wird Openstreetmap durchsucht und gefundene Objekte angezeigt, die übernommen werden können. Zusätzlich können weitere Informationen zu Getränken/Essen angegeben werden.
+6. Auf der vierten Seite werden Details eingetragen, eine Beschreibung, Link zu einer Webseite und Kontaktdaten.
+7. Auf der fünften Seite kann ein detailierter Zeitplan eingetragen werden. Einfache Veranstaltungen mit nur einem Raum können hierüber mit Zeitplänen ergänzt werden.
+8. Auf der sechsten Seite müssen Kontaktdaten für eine Verifizierung eingetragen werden. Dies muss erfolgen, um Spam-Einträge zu verhindern. Es können gerne anonyme Adressen verwendet werden, die aber funktionieren müssen.
+9. Vorschlag absenden
+10. Falls die Instanz E-Mail-Versand eingerichtet hat, erhältst du einen Bestätigungslink per E-Mail; erst nach dem Klick wird der Vorschlag an die Administratoren weitergeleitet. Ist kein E-Mail-Versand eingerichtet, werden die Administratoren direkt benachrichtigt
+11. Ein Administrator prüft den Vorschlag und veröffentlicht ihn – bis dahin ist die Veranstaltung **nicht öffentlich sichtbar**
 
 **Hinweise:**
 - Die Funktion ist nur verfügbar, wenn die Instanz E-Mail- oder Telegram-Benachrichtigungen konfiguriert hat – ist beides nicht eingerichtet, ist die Seite nicht erreichbar
