@@ -8,7 +8,7 @@
 - 🗺️ **Interaktive Karte**: Alle kommenden Veranstaltungen auf einer Karte mit Geodaten
 - 🔄 **Automatischer Import**: Veranstaltungen können automatisch aus iCal- oder JSON-Feeds importiert werden
 - 🌐 **Fediverse-Anbindung**: Veranstaltungen werden automatisch über ActivityPub veröffentlicht (Mastodon & Co.)
-- 🌍 **Mehrsprachigkeit**: Die Oberfläche ist in 8 Sprachen verfügbar
+- 🌍 **Mehrsprachigkeit**: Die Oberfläche ist in verschiedenen Sprachen verfügbar (nicht die Inhalte, wie Veranstaltungsbeschreibung)
 - 🔐 **Rollenbasierte Zugriffsrechte**: Administrator, Publisher, Benutzer und Besucher haben unterschiedliche Rechte
 - 📌 **Community-Pinnwand**: Mitfahrgelegenheiten, Unterkünfte und Ticketbörse direkt an jeder Veranstaltung
 
