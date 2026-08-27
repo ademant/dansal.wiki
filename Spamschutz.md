@@ -19,6 +19,8 @@ Zwei öffentlich erreichbare Formulare stehen ganz ohne Benutzerkonto offen: der
 
 Jedes öffentliche Formular (Veranstaltungsvorschlag, Registrierung, Pinnwand, Kontakt, Ticketbörse) enthält dasselbe unsichtbare Zusatzfeld. Menschen sehen und befüllen es nie, da es per CSS ausgeblendet ist; ein Bot, der automatisiert alle Formularfelder ausfüllt, trägt dort typischerweise etwas ein und verrät sich damit. Wird das Feld befüllt, wird die Einsendung stillschweigend verworfen – die Seite zeigt trotzdem eine „Erfolg"-Bestätigung an, damit ein Bot nicht merkt, dass er erkannt wurde, und nicht sofort eine Umgehung ausprobiert.
 
+> ⚠️ **Hinweis**: In seltenen Fällen kann auch ein Browser-Plugin zum automatischen Ausfüllen von Kontaktfeldern (z. B. ein Passwortmanager mit „Formular ausfüllen"-Funktion) das Honeypot-Feld unabsichtlich mitbefüllen, obwohl eine echte Person das Formular ausfüllt. Da die Einsendung in diesem Fall ebenfalls stillschweigend verworfen wird, bleibt sie ohne sichtbare Fehlermeldung erfolglos. Wer trotz augenscheinlich korrekt ausgefülltem Formular keine Verifizierungs-E-Mail erhält, sollte es einmal mit deaktiviertem Autofill-Plugin erneut versuchen.
+
 ## Formular-Token mit Mindestverweildauer
 
 Beim Laden des Formulars wird ein einmaliger, serverseitig gespeicherter Token ausgegeben und als verstecktes Feld eingebettet. Beim Absenden wird geprüft:
