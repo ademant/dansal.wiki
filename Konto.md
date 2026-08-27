@@ -67,7 +67,7 @@ Eine Authenticator-App erzeugt zeitbasierte Einmalcodes, die zusätzlich zum Pas
 
 ### Zusätzlich: Client-Zertifikat (mTLS) für Webmin
 
-Die separate Admin-Oberfläche **Webmin** kann zusätzlich per mTLS-Client-Zertifikat abgesichert werden – unabhängig von den oben genannten Methoden für normale Konten. Details zur Einrichtung siehe [Administration](Benutzer/Administration).
+Die separate Admin-Oberfläche **Webmin** kann zusätzlich per mTLS-Client-Zertifikat abgesichert werden – unabhängig von den oben genannten Methoden für normale Konten. Details zur Einrichtung siehe [Administration](Administration).
 
 **Vorteile**
 * sehr widerstandsfähig gegen Phishing und Passwortdiebstahl, da ohne gültiges Zertifikat technisch kein Zugriff möglich ist
