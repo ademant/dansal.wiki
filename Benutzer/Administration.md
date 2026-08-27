@@ -1,73 +1,98 @@
-# Administration – Systemverwaltung
+# Administration – dansal auf eigenem Server betreiben
 
-Diese Seite richtet sich an Systemadministratoren, die eine dansal-Instanz installieren, konfigurieren und betreiben.
+Diese Seite beschreibt, wie sich dansal auf einem eigenen Linux-Server mit **systemd**, **nginx** als Reverse-Proxy und dem **lokalen Standard-Mailserver (Postfix)** betreiben lässt. Sie richtet sich an alle, die eine eigene Instanz aufsetzen wollen – für konkrete Bedienschritte einer bereits laufenden Instanz siehe stattdessen deren eigene Hilfeseite (meist im Footer verlinkt).
 
-## 💻 Systemanforderungen
+dansal unterstützt **mehrere unabhängige Instanzen auf einem Server** (z. B. `dev`/`test`/`prod`, oder mehrere getrennte Regionen). Jede Instanz hat eigene Konfigurationsdateien, eine eigene Datenbank und eigene systemd-Dienste, läuft aber unter demselben Systembenutzer.
 
-- **Betriebssystem**: Linux mit systemd (Debian/Ubuntu empfohlen)
-- **Go**: 1.26+ (für den Build aus dem Quellcode)
-- **nginx**: Reverse-Proxy für TLS-Terminierung
-- **certbot**: Let's-Encrypt-TLS-Zertifikate
-- **openssl**: Wird vom Installer für Secret- und mTLS-Zertifikatserstellung benötigt
+## Voraussetzungen
 
-## 🚀 Installation
+* **Linux mit systemd** (Debian/Ubuntu werden am besten unterstützt, u. a. über ein fertiges `.deb`-Paket)
+* **nginx** als Reverse-Proxy für TLS-Terminierung
+* **Postfix** (oder ein anderer lokaler MTA mit `sendmail`-kompatiblem Kommando) für den Versand von Verifizierungs-E-Mails – alternativ ein externer SMTP-Server
+* **Go 1.26+**, nur wenn aus dem Quellcode gebaut wird (fertige `.deb`-Pakete benötigen kein Go)
+* **openssl** – wird vom Installationsskript für Secrets und optionale mTLS-Zertifikate benötigt
+* **certbot**, wenn TLS-Zertifikate automatisch von Let's Encrypt bezogen werden sollen
 
-### Ersteinrichtung
+## Die vier Dienste einer Instanz
 
-Den interaktiven Installer als root aus dem Quellverzeichnis ausführen:
+Jede Instanz besteht aus bis zu vier systemd-Diensten, alle nach dem Muster `<dienst>@<instanz>`:
+
+| Dienst | Aufgabe | hört auf |
+|---|---|---|
+| `dansal@<instanz>` | REST-API und Datenhaltung | `127.0.0.1:<api-port>` |
+| `dansal-web@<instanz>` | Web-Frontend, ActivityPub | `127.0.0.1:<web-port>` |
+| `dansal-webmin@<instanz>` | Admin-Weboberfläche | `127.0.0.1:<webmin-port>` |
+| `dansal-doc@<instanz>` | Instanz-eigene Dokumentation (dieses Wiki-Pendant) | `127.0.0.1:<doc-port>` |
+
+Alle vier binden standardmäßig nur an `127.0.0.1` – öffentlich erreichbar werden sie erst über nginx als Reverse-Proxy (siehe unten). Ergänzend laufen mehrere systemd-**Timer** für wiederkehrende Aufgaben (Feed-Import, Backups, Wartung) – siehe [Wartung](#wartung-über-systemd-timer).
+
+## Installation
+
+### Systembenutzer
+
+dansal läuft unter einem eigenen, unprivilegierten Systembenutzer `dansal` (kein Login-Shell, kein Home-Verzeichnis). Wird das `.deb`-Paket verwendet, wird dieser Benutzer automatisch beim ersten Installieren angelegt. Beim Bauen aus dem Quellcode geschieht das einmalig über:
+
+```bash
+sudo make install
+```
+
+(dieser Schritt legt außerdem die grundlegenden Verzeichnisse und den Systembenutzer an; die eigentliche Instanz wird danach separat eingerichtet, siehe unten)
+
+### Ersteinrichtung einer Instanz
+
+Der interaktive Installer richtet eine neue Instanz komplett ein, inklusive nginx-Konfiguration und TLS:
 
 ```bash
 sudo scripts/install-instance
 ```
 
-Der Installer fragt ab:
-- **Instanzname** (z. B. `dev`, `prod`) – wird in allen Pfad- und Unit-Namen verwendet
-- **Ports** für API (Standard 8000), Web (Standard 8080) und Webmin (Standard 8090); sucht automatisch freie Ports
-- **Domains** für Web-Frontend, API und optional Webmin
-- **Mail**: lokaler MTA (Postfix/Sendmail) oder externer SMTP-Server
-- **Instanz-Identität**: Beschreibung, Betreibername/-E-Mail, Sicherheitskontakt für Federation-Metadaten
-- **mTLS**: optional Erstellung einer CA und eines Client-Zertifikats für den Webmin-Zugriff
-- **certbot**: optional Let's-Encrypt-Zertifikate beziehen und nginx konfigurieren
+Er fragt der Reihe nach ab:
 
-Nach Abschluss des Installers:
+1. **Instanzname** (z. B. `prod`) – wird Teil aller Pfad- und Dienstnamen
+2. **Ports** für API, Web, Webmin und Dokumentation – freie Ports werden automatisch vorgeschlagen
+3. **Domains** für Web-Frontend, API, Dokumentation und optional Webmin
+4. **Mail** (siehe [E-Mail-Versand](#e-mail-versand-mit-dem-lokalen-standard-mailserver) unten)
+5. **Instanz-Identität** für Federation-Metadaten (Beschreibung, Betreiberkontakt) – optional
+6. **mTLS** für den Webmin-Zugriff – optional, erzeugt eine eigene CA plus Client-Zertifikat
+7. **certbot** – bezieht bei Bedarf gleich TLS-Zertifikate und aktiviert die nginx-Konfiguration
+
+Am Ende sind Konfigurationsdateien geschrieben und die Dienste sind aktiviert, aber noch nicht gestartet – die generierten Dateien sollten vor dem ersten Start kurz überprüft werden:
 
 ```bash
-# Konfigurationsdateien vor dem Start prüfen
 sudo nano /etc/dansal/<instanz>/config.yaml
 sudo nano /etc/dansal/<instanz>/web.yaml
-sudo nano /etc/dansal/<instanz>/webmin.yaml
 
-# Timer starten, wenn bereit
+sudo systemctl start dansal@<instanz> dansal-web@<instanz>
 sudo systemctl start dansal-fetch@<instanz>.timer dansal-backup@<instanz>.timer
 ```
 
-### Manuelle Einrichtung (ohne Skript)
+### Manuelle Einrichtung ohne Installationsskript
+
+Für mehr Kontrolle über einzelne Schritte lässt sich dieselbe Einrichtung auch manuell durchführen:
 
 ```bash
 # 1. Verzeichnisse anlegen, Vorlagenkonfigurationen installieren, systemd-Units aktivieren
 sudo make setup-instance INSTANCE=prod
 
-# 2. Die drei Konfigurationsdateien bearbeiten
+# 2. Konfigurationsdateien bearbeiten (Port, Domain, base_url, Mail, …)
 sudo nano /etc/dansal/prod/config.yaml
 sudo nano /etc/dansal/prod/web.yaml
-sudo nano /etc/dansal/prod/webmin.yaml
 
-# 3. Binaries bauen und installieren
+# 3. Binaries bauen (als normaler Benutzer) und installieren (als root)
 make build
 sudo make deploy INSTANCE=prod
 
-# 4. nginx und TLS einrichten
-certbot certonly --nginx -d events.example.com
-certbot certonly --nginx -d api.example.com
+# 4. TLS-Zertifikat beziehen und nginx-Konfiguration ausrollen
+sudo certbot certonly --nginx -d events.example.com
 sudo make deploy-nginx INSTANCE=prod
 
-# 5. Timer starten
+# 5. Wartungs-Timer starten
 sudo systemctl start dansal-fetch@prod.timer dansal-backup@prod.timer
 ```
 
 ### Ersten Administrator anlegen
 
-Es gibt kein automatisch erzeugtes Admin-Konto. Den ersten Administrator über `dansal_admin` anlegen:
+Es gibt kein vorgegebenes Admin-Konto – der erste Administrator wird über die CLI angelegt:
 
 ```bash
 /usr/lib/dansal/<instanz>/dansal_admin \
@@ -75,224 +100,97 @@ Es gibt kein automatisch erzeugtes Admin-Konto. Den ersten Administrator über `
   create-user --email admin@example.com --role admin
 ```
 
-Ein Passwort mit `set-password` vergeben, oder der Benutzer kann sich per Magic-Link anmelden und selbst eines setzen.
+Ohne `--password` kann sich der neue Administrator anschließend per Magic-Link anmelden und selbst ein Passwort setzen.
 
-### Branding
+## nginx als Reverse-Proxy
 
-Vor dem Live-Gang eigene `logo`-, `banner`- und `favicon`-Dateien (`.svg`, `.avif`, `.jpg` oder `.gif`) in das Bilderverzeichnis der Instanz (`/var/lib/dansal-web/<instanz>/`) legen. Diese werden sofort ohne Neustart ausgeliefert.
+dansal spricht selbst kein TLS – alle vier Dienste binden nur lokal an `127.0.0.1`. nginx übernimmt die TLS-Terminierung und leitet Anfragen an den passenden lokalen Port weiter. Für jede Instanz wird eine eigene nginx-Konfigurationsdatei automatisch aus einer mitgelieferten Vorlage erzeugt:
 
-## ⚙️ Konfiguration
+```bash
+sudo make deploy-nginx INSTANCE=prod          # Web-Frontend + API
+sudo make deploy-nginx-webmin INSTANCE=prod   # nur nötig, wenn Webmin öffentlich erreichbar sein soll
+sudo make deploy-nginx-doc INSTANCE=prod      # Instanz-Dokumentation
+```
 
-Jede Instanz hat drei Konfigurationsdateien unter `/etc/dansal/<instanz>/`:
+Das Ergebnis landet unter `/etc/nginx/conf.d/dansal-<instanz>.conf` (bzw. `-webmin-`/`-doc-`) und enthält bereits:
 
-| Datei | Zweck |
+* TLS-Terminierung (Zertifikatspfade aus certbot) inklusive HTTP/2 und optional HTTP/3 (QUIC)
+* Reverse-Proxy von `/` auf das Web-Frontend und `/api/` auf die REST-API, auf demselben öffentlichen Domainnamen
+* Rate-Limiting pro IP-Adresse (getrennte, großzügigere Limits für normale Seiten vs. Login-/Auth-Endpunkte)
+* Verbindungslimits pro IP zum Schutz vor Slow-Loris-artigen Angriffen
+* Eine Drosselung bekannter, robots.txt-ignorierender KI-Crawler auf ein Minimum statt sie ganz zu blockieren
+
+Eigene Anpassungen an nginx sollten möglichst in einer separaten Datei erfolgen, da `deploy-nginx` die generierte Datei bei jedem erneuten Ausrollen überschreibt. TLS-Zertifikate selbst werden nicht von dansal verwaltet – üblich ist certbot mit dem systemd-Timer `certbot.timer` für die automatische Erneuerung (`systemctl status certbot.timer`).
+
+## E-Mail-Versand mit dem lokalen Standard-Mailserver
+
+dansal verschickt E-Mails für Verifizierungslinks (Veranstaltungsvorschläge, Pinnwand-Einträge, Passwort-Zurücksetzen) und für Einladungen. Für den Versand gibt es zwei gleichwertige Wege, konfiguriert in `config.yaml` (API) bzw. `web.yaml` (Frontend):
+
+* **Externer SMTP-Server**: `smtp.host`/`smtp.port`/`smtp.username`/`smtp.password`
+* **Lokaler MTA** (Standardfall bei einem selbst betriebenen Server mit installiertem Postfix): `smtp.sendmail`, ein Pfad zu einem `sendmail`-kompatiblen Kommando (üblicherweise `/usr/sbin/sendmail`), das Postfix mitbringt. dansal ruft dieses Kommando lokal auf, statt eine Netzwerkverbindung zu einem SMTP-Server aufzubauen.
+
+Der interaktive Installer erkennt einen laufenden Postfix automatisch und schlägt den lokalen MTA als Standard vor:
+
+> Postfix is running (sendmail: /usr/sbin/sendmail). Use local MTA instead of a network SMTP server? [Y/n]
+
+Damit das funktioniert, muss der Systembenutzer `dansal` Postfix' Maildrop-Verzeichnis beschreiben dürfen. Das übernimmt `make setup-instance` automatisch:
+
+```bash
+# wird von setup-instance automatisch ausgeführt:
+usermod -aG postdrop dansal   # Schreibrecht auf Postfix' Maildrop-Verzeichnis
+usermod -aG adm      dansal   # Leserecht auf /var/log/mail.log (für Bounce-Erkennung)
+```
+
+Der systemd-Dienst der API ist zusätzlich per `ReadWritePaths=/var/spool/postfix/maildrop` gehärtet, sodass trotz strikter Sandboxing-Einstellungen (`ProtectSystem=strict` u. a.) genau dieser eine Pfad beschreibbar bleibt.
+
+**Bounce-Erkennung**: Der Timer `dansal-mailcheck@<instanz>.timer` liest regelmäßig `/var/log/mail.log` (Postfix' Standard-Logdatei) und markiert E-Mail-Adressen, an die Postfix dauerhaft nicht zustellen konnte, entsprechend im System. Das funktioniert nur mit dem lokalen MTA – bei einem externen SMTP-Server werden Bounces nicht ausgewertet.
+
+Für einen bereits laufenden Server lässt sich die Mail-Konfiguration auch nachträglich über die CLI setzen und testen:
+
+```bash
+dansal_admin --config /etc/dansal/<instanz>/config.yaml smtp-show
+dansal_admin --config /etc/dansal/<instanz>/config.yaml smtp-set --host smtp.example.com --port 587 --username u@example.com
+dansal_admin --config /etc/dansal/<instanz>/config.yaml smtp-test --to test@example.com
+```
+
+## Bestehende Instanz aktualisieren
+
+Immer alle Binaries gemeinsam bauen und als Einheit ausrollen, unabhängig davon, welche Datei sich tatsächlich geändert hat – ein selektives Update riskiert eine Mischung aus alten und neuen Binaries:
+
+```bash
+make build                        # als normaler Benutzer – sudo hat kein go im PATH
+sudo make deploy INSTANCE=prod    # installiert Binaries, startet die Dienste der Instanz neu
+```
+
+## Wartung über systemd-Timer
+
+Neben den vier Diensten aktiviert `setup-instance` fünf wiederkehrende Timer je Instanz:
+
+| Timer | Aufgabe |
 |---|---|
-| `config.yaml` | API-Server: Port, Datenbankpfad, Bilder, Backups, Rate-Limits, SMTP usw. |
-| `web.yaml` | Web-Frontend: Domain, ActivityPub, Übersetzungen, Branding, Telegram/Captcha |
-| `webmin.yaml` | Webmin: Bind-Adresse, Verbindung zu API und web.db |
+| `dansal-fetch@<instanz>.timer` | ruft alle [iCal-/JSON-Feeds](Veranstaltungsimport) ab |
+| `dansal-backup@<instanz>.timer` | erstellt ein Datenbank-Backup |
+| `dansal-vacuum@<instanz>.timer` | komprimiert die SQLite-Datenbank |
+| `dansal-prune-images@<instanz>.timer` | entfernt verwaiste Bilddateien |
+| `dansal-mailcheck@<instanz>.timer` | wertet Postfix' Bounce-Log aus (siehe oben) |
 
-Die wichtigsten Einstellungen in `config.yaml`:
+Status und Zeitplan eines Timers: `systemctl status dansal-backup@prod.timer` bzw. `systemctl list-timers`.
 
-| Schlüssel | Beschreibung |
-|---|---|
-| `server.port` | TCP-Port der API (Standard 8000) |
-| `server.listen` | Bind-Adresse (Standard `127.0.0.1:<port>`) |
-| `server.db_path` | Pfad zur SQLite-Datenbank |
-| `server.images_dir` | Verzeichnis für hochgeladene Bilder |
-| `server.admin_socket` | Unix-Socket für `dansal_admin` und `dansal-webmin` |
-| `server.backup_dir` | Verzeichnis für Datenbank-Backups |
-| `server.base_url` | Öffentliche API-URL, für E-Mails und iCal-Feeds (erforderlich) |
-| `server.token_expiration_hours` | Sitzungsdauer in Stunden (Standard 24) |
-| `server.invite_expiry_hours` | Gültigkeitsdauer von Einladungslinks (Standard 48) |
-| `server.rate_limit` | Anfragen pro Minute pro IP (Standard 100) |
-| `server.login_rate_limit` | Login-Versuche pro Minute pro IP (Standard 5) |
-| `server.admin_allowed_ips` | IPs mit Zugriff auf `/api/v1/admin/*` (Standard: nur localhost) |
-| `server.allowed_origins` | Für die API erlaubte CORS-Origins (Standard: alle) |
-
-Web-Frontend (`web.yaml`) und Webmin (`webmin.yaml`) haben jeweils eigene Schlüssel für Domain, ActivityPub, Branding und Verbindungseinstellungen – siehe die Beispiel-Konfigurationsdateien im Quellverzeichnis für die vollständige Liste.
-
-## 🔄 Bestehende Instanz aktualisieren
-
-Immer alle vier Binaries gemeinsam bauen und als Einheit deployen:
+## Fehlerbehebung
 
 ```bash
-# Bauen (als normaler Benutzer – sudo hat kein go im PATH)
-make build
-
-# Auf eine bestimmte Instanz deployen (installiert Binaries, startet Dienste neu)
-sudo make deploy INSTANCE=prod
-```
-
-## 👥 Benutzerverwaltung
-
-### Benutzer anlegen
-
-```bash
-# Benutzer ohne Passwort anlegen (Anmeldung per Magic-Link)
-dansal_admin --config /etc/dansal/prod/config.yaml \
-  create-user --email user@example.com --role publisher
-
-# Mit Passwort anlegen
-dansal_admin --config /etc/dansal/prod/config.yaml \
-  create-user --email user@example.com --role admin --password <passwort>
-```
-
-### Rollen
-
-| Rolle | Beschreibung |
-|---|---|
-| `admin` | Voller Systemzugriff, kann alles verwalten |
-| `publisher` | Kann Veranstaltungen erstellen/bearbeiten, Orte und Musiker verwalten |
-| `user` | Kann Veranstaltungen nur für die eigene Organisation erstellen |
-
-### Weitere Benutzerbefehle
-
-```bash
-dansal_admin list-users
-dansal_admin set-role     --email E --role R
-dansal_admin set-password --email E --password P
-dansal_admin set-email    --email E --new-email NEU
-dansal_admin disable-user --email E
-dansal_admin enable-user  --email E
-dansal_admin delete-user  --email E
-```
-
-### Einladungslinks
-
-Über die Webmin-Oberfläche: **Benutzer → Einladung erstellen**. Rolle und optionale Organisation festlegen; der Link läuft nach 48 Stunden ab (konfigurierbar über `server.invite_expiry_hours`).
-
-Per CLI:
-```bash
-dansal_admin list-invites
-dansal_admin revoke-invite --token TOKEN
-```
-
-### Sitzungsverwaltung
-
-```bash
-dansal_admin list-sessions  --email E
-dansal_admin revoke-session --id SESSION_ID
-```
-
-### mTLS-Zertifikate für Webmin
-
-```bash
-dansal_admin --config /etc/dansal/prod/config.yaml \
-  mtls-issue --email admin@example.com --days 1095
-dansal_admin mtls-list
-dansal_admin mtls-revoke --email user@example.com
-```
-
-### SMTP-Konfiguration
-
-```bash
-dansal_admin smtp-show
-dansal_admin smtp-set --host smtp.example.com --port 587 --username u@example.com
-dansal_admin smtp-set-password
-dansal_admin smtp-test --to test@example.com
-```
-
-## 💾 Backup & Wiederherstellung
-
-### Automatische Backups
-
-Der systemd-Timer `dansal-backup@<instanz>.timer` führt `dansal_admin backup` nach Zeitplan aus:
-
-```bash
-sudo systemctl enable --now dansal-backup@prod.timer
-sudo systemctl status dansal-backup@prod.timer
-```
-
-Backups werden in `server.backup_dir` abgelegt (Standard `/var/lib/dansal/<instanz>/backups/`).
-
-### Manuelles Backup
-
-```bash
-# Vollständiges Backup: Konfiguration + Datenbank + Bilder (tar.gz)
-dansal_admin --config /etc/dansal/prod/config.yaml backup
-
-# Verschlüsseltes Backup (AES-256-GCM)
-dansal_admin --config /etc/dansal/prod/config.yaml password-backup
-
-# Inkrementelles Backup seit einem bestimmten Zeitpunkt
-dansal_admin --config /etc/dansal/prod/config.yaml \
-  incremental-backup --since 2025-01-01T00:00:00Z
-```
-
-### Wiederherstellung
-
-```bash
-# Aus Backup-Archiv wiederherstellen (Datenbank live, kein Neustart nötig)
-dansal_admin --config /etc/dansal/prod/config.yaml restore --input /pfad/zum/backup.tar.gz
-
-# Verschlüsseltes Backup wiederherstellen
-dansal_admin --config /etc/dansal/prod/config.yaml password-restore --input /pfad/zum/backup.enc
-```
-
-### Datenbankintegrität prüfen
-
-```bash
-sqlite3 /var/lib/dansal/<instanz>/calendar.db "PRAGMA integrity_check;"
-```
-
-## 🛠️ Systemwartung
-
-```bash
-# Datenbank komprimieren
-dansal_admin --config /etc/dansal/prod/config.yaml vacuum
-
-# Feed-Import manuell anstoßen
-dansal_admin --config /etc/dansal/prod/config.yaml fetch-all
-
-# Verwaiste Bilder bereinigen
-dansal_admin --config /etc/dansal/prod/config.yaml prune-images
-```
-
-### Logs
-
-```bash
-journalctl -u dansal@prod -f
-journalctl -u dansal-web@prod -f
-journalctl -u dansal-webmin@prod -f
-```
-
-## 🩺 Fehlerbehebung
-
-### Dienst startet nicht
-
-```bash
+# Dienststatus und aktuelle Logs
 sudo systemctl status dansal@prod
 journalctl -u dansal@prod --since "5 min ago"
+journalctl -u dansal-web@prod -f
 ```
 
-Häufige Ursachen:
-- **Port bereits belegt**: Ein anderer Prozess nutzt den konfigurierten Port (prüfen mit `ss -tlnp`)
-- **Konfigurationsdatei fehlt oder ist fehlerhaft**: `/etc/dansal/prod/config.yaml` muss existieren und gültiges YAML enthalten; `server.base_url` ist erforderlich
-- **Binary nicht installiert**: `make build && sudo make deploy INSTANCE=prod` ausführen
-
-### Datenbankprobleme
-
-```bash
-df -h /var/lib/dansal/prod/
-sqlite3 /var/lib/dansal/prod/calendar.db "PRAGMA integrity_check;"
-```
-
-### Anmeldeprobleme
-
-- **„Konto deaktiviert"**: Mit `dansal_admin enable-user --email E` wieder aktivieren
-- **Konto nach Fehlversuchen gesperrt**: Auf Ablauf des `login_failure_window_secs`-Fensters warten, oder Sitzungen mit `dansal_admin revoke-session` widerrufen
-- **Passkey-Fehler**: Prüfen, ob `server.base_url` mit dem tatsächlichen Origin übereinstimmt (WebAuthn ist origin-gebunden)
-
-### Probleme beim Feed-Import
-
-```bash
-dansal_admin --config /etc/dansal/prod/config.yaml fetch-all
-journalctl -u dansal-fetch@prod -n 50
-```
+Häufige Ursachen, wenn ein Dienst nicht startet:
+* **Port bereits belegt** – ein anderer Prozess nutzt den konfigurierten Port (`ss -tlnp`)
+* **Konfigurationsdatei fehlt oder ist ungültig** – `config.yaml` muss existieren und `server.base_url` gesetzt haben
+* **Binary nicht installiert** – `make build && sudo make deploy INSTANCE=prod` ausführen
+* **nginx meldet einen Zertifikatsfehler** – TLS-Zertifikate mit certbot beziehen, bevor `deploy-nginx` läuft
 
 ---
 
 **Hilfe benötigt?** Ein Issue auf [GitHub](https://github.com/ademant/dansal/issues) erstellen.
-
-**Sicherheitsprobleme?** Den in `security_contact` (`web.yaml`) hinterlegten Kontakt nutzen, oder eine private GitHub-Security-Advisory erstellen.
-
