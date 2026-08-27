@@ -1,53 +1,62 @@
 Veranstaltungen können über verschiedene Pfade in die Datenbank gelangen:
-* Regelmäßig über iCal-Link
-* Einzelveranstaltung importiert über iCal-Link
-* Anlegen durch einen Nutzer
-* anonymer Vorschlag
+* regelmäßig über einen iCal-/JSON-Feed
+* einmalig über einen iCal-Link für eine einzelne Veranstaltung
+* manuelle Eingabe durch einen angemeldeten Nutzer
+* anonymer Vorschlag ohne Benutzerkonto
 
-Die ersten beiden Methoden sind für Veranstalter gedacht, die bereits eine eigene Website verwalten, in der ihre Termine eingepflegt werden. Über iCal/JSON werden diese Termine hier kopiert und stehen einem größeren Publikum zur Verfügung. Werden die Veranstaltungen auf der eigentlichen Website aktualisiert, werden diese beim nächsten Import automatisch übernommen.
+Die ersten beiden Methoden sind für Veranstalter gedacht, die bereits eine eigene Website mit Terminverwaltung pflegen. Über iCal/JSON werden diese Termine hierher kopiert und stehen damit einem größeren Publikum zur Verfügung. Wird die Veranstaltung auf der ursprünglichen Website aktualisiert, wird die Änderung beim nächsten Import automatisch übernommen.
 
-Kleinere Organisatoren, die keine Website mit Veranstaltungsmanagement verwenden, können ihre Termine hier einpflegen und auf ihrer eigenen Seite als iFrame einbetten.
+Kleinere Organisatoren, die keine Website mit Veranstaltungsmanagement nutzen, können ihre Termine direkt hier einpflegen und über ein iFrame auf der eigenen Seite einbetten.
 
-Einzelne Veranstaltungen können auch anonym vorgeschlagen werden.
+Einzelne Veranstaltungen können außerdem anonym vorgeschlagen werden, ganz ohne eigene Website oder Benutzerkonto.
 
-# iCal-Link für regelmäßige Importe
-Intern als **Feed** bezeichnet, wird jeder iCal-Link verwaltet, wenn hierüber regelmäßig neue Veranstaltungen veröffentlicht werden. Als Datentyp kann neben iCal auch JSON oder RSS verwendet werden, die Verarbeitung ist fast identisch. Lediglich für die Zuordnung der einzelnen Felder werden modifizierte Routinen verwendet.
+## iCal-/JSON-Feed für regelmäßige Importe
 
-Der Link führt zum Download einer Text-Datei, in der alle Veranstaltungen prinzipiell lesbar beschrieben sind.
+Intern als **Feed** bezeichnet, wird jeder Link verwaltet, über den regelmäßig neue Veranstaltungen veröffentlicht werden. Neben iCal wird auch JSON oder RSS als Format unterstützt – die Verarbeitung ist weitgehend identisch, lediglich für die Zuordnung der einzelnen Felder kommen je nach Format leicht angepasste Routinen zum Einsatz (siehe [Datenstruktur](Datenstruktur#ical-json-quellen-feeds) für die Felder eines Feeds).
 
-Der Import läuft wie folgt ab:
+Der Link führt zum Download einer Text-Datei, in der die Veranstaltungen maschinenlesbar beschrieben sind. Ein Import läuft dann so ab:
+
 1. Download der Datei
-2. Separierung der einzelnen Veranstaltungen
-3. Erzeugung einer Datenstruktur und Füllen mit Informationen über diese Veranstaltung
-4. Anhand des Ortes wird ein bereits gespeicherter Ort gesucht und der Veranstaltung zugeordnet. Wird kein Ort gefunden, wird ein neuer Ort angelegt.
-5. Deduplikation der Veranstaltung: 
-5.1 Ist in der ICal-Datei der Veranstaltung eine eindeutige Kennung zugewiesen (z.B. UUID), wird diese verwendet, um eine bereits existierende Veranstaltung zu finden
-5.2 Ist bereits eine Veranstaltung mit dieser URL importiert, die am gleichen Ort, am gleichen Tag und innerhalb 3h Fenster stattfindet, wird diese verwendet
-6. Prüfung, ob neue Veranstaltung importiert wird oder identische Veranstaltung vorliegt oder im iCal Änderungen vorhanden sind.
-7. Kann ein iCal-Eintrag nicht eindeutig einer existierenden Veranstaltung zugeordnet werden, wird diese als mögliches Duplikat markiert.
-8. Informationen, die diesem Feed zugeordnet sind (Organisation, Tanzstil oder auch Vorlage) werden in die Veranstaltung eingepflegt.
-9. Eine neue Veranstaltung wird gespeichert oder Änderungen aus der iCal-Datei eingepflegt.
+2. Aufteilung in die einzelnen Veranstaltungen
+3. Für jede Veranstaltung wird eine Datenstruktur erzeugt und mit den gelieferten Informationen gefüllt
+4. Anhand des Ortsnamens wird ein bereits gespeicherter Ort gesucht (auch über hinterlegte alternative Namen/Aliase) und der Veranstaltung zugeordnet; wird keiner gefunden, wird ein neuer Ort angelegt
+5. **Deduplikation** – es wird geprüft, ob diese Veranstaltung schon existiert, damit nichts doppelt importiert wird (siehe unten)
+6. Informationen, die dem Feed zugeordnet sind (Organisation, Tanzstil, Tags, Vorlage) werden in die Veranstaltung eingepflegt
+7. Je nach Ergebnis der Deduplikation wird eine neue Veranstaltung gespeichert, eine bestehende mit den Änderungen aus der Datei aktualisiert, oder der Eintrag zur manuellen Prüfung markiert
 
-Alle Feeds können zeitgesteuert oder manuell neu eingelesen werden.
+Alle Feeds können zeitgesteuert oder manuell neu eingelesen werden. Beim manuellen Einlesen erfolgt zunächst eine Vorschau. Wird darin ein Ort im Feed nicht automatisch zugeordnet, obwohl er in der Datenbank bereits existiert, kann die Zuordnung manuell korrigiert werden – der im Feed verwendete Ortsname wird dabei als Alias am Ort gespeichert, damit künftige Importe ihn automatisch wiedererkennen.
 
-Beim manuellen einlesen des iCal-Link erfolgt eine Vorschau. Wenn es vorkommt, dass im iCal ein Ort nicht automatisch zugeordnet wird, obwohl der Ort vorhanden ist, kann dies manuell zugeordnet werden. Die Beschreibung des Ortes wird gespeichert, so dass künftig dieser Ort zugewiesen werden kann.
+### Deduplikation
 
-# iCal-Import einer einzelnen Veranstaltung
-Sowohl bei dem anonymen Vorschlag als auch einem angemeldeten Nutzer kann bei einer leeren Veranstaltungsmaske über ein iCal-Link Daten importiert werden. Die Informationen aus der iCal-Datei werden vorausgefüllt, so dass nur noch die fehlenden Informationen händisch eingegeben werden müssen.
+Damit ein und dieselbe Veranstaltung nicht mehrfach angelegt wird (z. B. weil sie bei jedem Feed-Durchlauf erneut geliefert wird), wird sie stufenweise mit bereits vorhandenen Veranstaltungen abgeglichen. Sobald eine Stufe einen Treffer liefert, werden die weiteren Stufen nicht mehr geprüft:
 
-Der Link zu der iCal-Datei wird in der Veranstaltung gespeichert, so dass später Aktualisierungen eingeladen und übernommen werden können.
+1. **Eindeutige Kennung (UID)** – enthält der Feed-Eintrag eine eindeutige ID, wird zuerst danach gesucht
+2. **URL** – sonst wird nach einer bereits importierten Veranstaltung mit exakt derselben URL gesucht
+3. **Ort + Uhrzeit** – sonst, sofern der Ort erkannt wurde: dieselbe Örtlichkeit und ein Startzeitpunkt innerhalb von ±3 Stunden gelten als dieselbe Veranstaltung, unabhängig vom Titel (Titel ändern sich über die Zeit oft, z. B. von „Programm folgt" zu einer bestätigten Band-Ankündigung)
+4. **Titel + Uhrzeit** – konnte der Ortsname nicht auf einen Ort in der Datenbank abgebildet werden (z. B. bei einer nur stadtweiten Angabe im Feed), wird stattdessen nach gleichem Titel und Startzeitpunkt innerhalb ±3 Stunden gesucht
+5. **Unsichere Fälle** – treffen auch diese Stufen nicht zu, wird die Veranstaltung neu angelegt, aber gemeinsam mit einer möglichen Dublette zur manuellen Prüfung markiert. Ein Administrator entscheidet dann über die vorhandene Zusammenführen-Funktion, ob beide Einträge zusammengehören
 
-# Manuelle Eingabe einer Veranstaltung als angemeldeter Nutzer
-Es gibt ein paar Wege, um neue Veranstaltungen einzutragen, wenn der Nutzer mit einem Konto angemeldet ist:
-# Leere Veranstaltung, in der alle Informationen eingegeben bzw. zugeordnet werden müssen.
-# Über Vorlagen, in denen Teile der Informationen bereits ausgefüllt werden.
-# Über Organisation: Über die Verwaltungsseite eines Vereins kann eine Veranstaltung angelegt werden, die direkt der Organisation zugeordnet ist.
-# Über Ort: Ähnlich zu über Organisation.
+## iCal-Import einer einzelnen Veranstaltung
 
-Und verschiedene Kombinationen, da Vorlagen auch Organisationen zugeordnet werden können. Damit lassen sich neue Lernabende oder Bälle über eigene Vorlagen einer Organisation vorausgefüllt anlegen.
+Sowohl beim anonymen Vorschlag als auch als angemeldeter Nutzer lassen sich in einer leeren Veranstaltungsmaske über einen iCal-Link Daten importieren. Die Angaben aus der iCal-Datei werden vorausgefüllt, sodass nur noch die fehlenden Informationen von Hand ergänzt werden müssen.
 
-# Manueller anonyme Vorschlag
-Über eine Vorschlagsseite wird der Nutzer in 6 Schritten wesentliche Informationen zu einer Veranstaltung abgefragt.
+Der Link zur iCal-Datei wird in der Veranstaltung gespeichert, sodass spätere Aktualisierungen erneut eingelesen und übernommen werden können.
 
-Der Vorschlag wird erst weitergeleitet, wenn der anonyme Besucher zumindest eine funktionierende E-Mail-Address hinterlegt und verifiziert hat. Über die E-Mail erhält der Nutzer zwei Links: Eine zur Verifizierung, eine für Änderungen.
-Nach Verifizierung wird die E-Mail-Adresse selbst gelöscht, da sie nicht mehr benötigt wird. Der zweite Link zur anonymen Änderung bleibt bis zur Veranstaltung gültig. Mit diesem Link kann der anonyme Nutzer später Änderungen an der Veranstaltung vornehmen. Einzelne Änderungen müssen genehmigt werden, um zu vermeiden, dass hierüber Spam-Links in Beschreibungstexte ungeprüft landen.
+## Manuelle Eingabe als angemeldeter Nutzer
+
+Für angemeldete Nutzer gibt es mehrere Wege, eine neue Veranstaltung anzulegen:
+
+1. **Leere Veranstaltung** – alle Informationen werden von Hand eingegeben bzw. zugeordnet
+2. **Über eine Vorlage** – ein Teil der Angaben ist bereits vorausgefüllt
+3. **Über die Organisation** – von der Verwaltungsseite eines Vereins aus wird die Veranstaltung direkt dieser Organisation zugeordnet angelegt
+4. **Über den Ort** – analog dazu von der Verwaltungsseite eines Ortes aus
+
+Diese Wege lassen sich auch kombinieren, da eine Vorlage selbst wiederum einer Organisation zugeordnet sein kann. Damit lassen sich z. B. wiederkehrende Lernabende oder Bälle einer Organisation über eine eigene, vorausgefüllte Vorlage schnell anlegen.
+
+## Anonymer Vorschlag
+
+Über die Vorschlagsseite wird der Besucher in einem sechsteiligen Formular durch die wichtigsten Angaben zu einer Veranstaltung geführt (Titel/Art, Datum/Eintritt, Ort/Raum, Details, Zeitplan, Kontakt).
+
+Der Vorschlag wird erst an die Administratoren weitergeleitet, wenn der anonyme Besucher mindestens eine funktionierende E-Mail-Adresse hinterlegt und verifiziert hat. Per E-Mail erhält er dazu zwei Links: einen zur Verifizierung und einen für spätere Änderungen.
+
+Nach der Verifizierung wird die E-Mail-Adresse selbst sofort gelöscht, da sie nicht mehr benötigt wird. Der zweite Link zur anonymen Änderung bleibt bis zur Veranstaltung gültig – darüber kann der ursprüngliche Absender später noch Anpassungen vornehmen. Einzelne Änderungen müssen dabei jeweils erneut von einem Administrator freigegeben werden, damit darüber keine ungeprüften Spam-Links in Beschreibungstexten landen können.
