@@ -7,18 +7,19 @@
 - 📅 **Veranstaltungen verwalten**: Bälle, Workshops, Festivals und Kombinationen davon, inklusive mehrtägiger Veranstaltungen und Zeitpläne mit mehreren Räumen
 - 🗺️ **Interaktive Karte**: Alle kommenden Veranstaltungen auf einer Karte mit Geodaten
 - 🔄 **Automatischer Import**: Veranstaltungen können automatisch aus iCal- oder JSON-Feeds importiert werden
-- 🌐 **Fediverse-Anbindung**: Veranstaltungen werden automatisch über ActivityPub veröffentlicht (Mastodon & Co.)
-- 🌍 **Mehrsprachigkeit**: Die Oberfläche ist in verschiedenen Sprachen verfügbar (nicht die Inhalte, wie Veranstaltungsbeschreibung)
+- 🌐 **Fediverse-Anbindung**: Veranstaltungen und Organisationen werden automatisch über ActivityPub veröffentlicht (Mastodon & Co.)
+- 🌍 **Mehrsprachigkeit**: Die Oberfläche ist in 12 Sprachen verfügbar (nicht zwingend die Inhalte, wie z. B. Veranstaltungsbeschreibungen)
 - 🔐 **Rollenbasierte Zugriffsrechte**: Administrator, Publisher, Benutzer und Besucher haben unterschiedliche Rechte
 - 📌 **Community-Pinnwand**: Mitfahrgelegenheiten, Unterkünfte und Ticketbörse direkt an jeder Veranstaltung
 
-## Für wen ist diese Dokumentation?
+## Warum dansal? – Vorteile für Besucher
 
-| Zielgruppe | Beschreibung | Seite |
-|---|---|---|
-| **Besucher** | Veranstaltungen finden, Karte nutzen, Pinnwand verwenden | [Besucher](Besucher) |
-| **Angemeldete Benutzer** | Veranstaltungen, Orte, Organisationen und Musiker anlegen und verwalten | [Benutzer](Benutzer) |
-| **Systemadministratoren** | Installation, Konfiguration, Wartung und Fehlerbehebung | [Benutzer/Administration](Benutzer/Administration) |
+- **Alles auf einen Blick**: Karte und Wochenkalender zeigen kommende Veranstaltungen einer ganzen Region auf einmal, statt mehrere Facebook-Gruppen, Newsletter oder Vereinsseiten einzeln durchsuchen zu müssen
+- **Keine Anmeldung nötig**: Veranstaltungen finden, Organisationen entdecken und sogar Beiträge auf der Community-Pinnwand hinterlassen – alles ohne Benutzerkonto
+- **Datensparsam**: Es werden grundsätzlich keine personenbezogenen Daten gespeichert (siehe [Datenschutz](#datenschutz))
+- **Community-Pinnwand**: Mitfahrgelegenheiten, Unterkünfte, Ticketbörse und Fundbüro direkt an jeder Veranstaltung – ohne separate Gruppen oder Threads
+- **Vernetzt übers Fediverse**: Veranstaltungen und Organisationen lassen sich über ActivityPub abonnieren (z. B. mit Mastodon) – Updates erreichen dich dort, wo du ohnehin schon bist
+- **Mobil optimiert**: Wischgesten, Touch-Bedienung und automatischer Dunkelmodus, ohne Kompromisse gegenüber der Desktop-Ansicht
 
 ## Rollenübersicht
 
@@ -31,16 +32,17 @@
 
 ## Datenschutz
 
-dansal speichert grundsätzlich keine personenbezogenen Daten. 
+dansal speichert grundsätzlich keine personenbezogenen Daten.
 
 Ausnahmen:
-* Cookies werden nur verwendet, um die Sprache zu speichern.
+* Cookies werden nur verwendet, um die Sprache dauerhaft zu speichern.
 * E-Mail-Adressen werden für einzelne Aktionen verifiziert, um Spam zu vermeiden. Die E-Mail-Adresse wird sofort nach Verifizierung gelöscht.
-* Zur Nutzung der Pinnwand wird die E-Mail-Adresse so lange gespeichert, wie der Eintrag vorhanden ist. Die Einträge sind bezogen auf eine Veranstaltung und werden nach der Veranstaltung (3 Tage als Regel; Lost&Found bis 30 Tage nach der Veranstaltung) gelöscht.
+* Zur Nutzung der Pinnwand wird die E-Mail-Adresse so lange gespeichert, wie der Eintrag vorhanden ist. Die Einträge sind auf eine Veranstaltung bezogen und werden nach der Veranstaltung gelöscht (3 Tage als Regel; Fundbüro-Einträge bis zu 30 Tage nach der Veranstaltung).
 
-## Weitere Informationen
+## Mehr erfahren
+
+Diese Seite beschreibt dansal als Software – Funktionen, die für jede dansal-Instanz gelten. Eine Anleitung zur Nutzung einer konkreten dansal-Instanz (Veranstaltung vorschlagen, Pinnwand nutzen usw.) findest du direkt auf der jeweiligen Instanz selbst, meist verlinkt im Footer unter „Hilfe“.
 
 - **Fehler melden**: [GitHub Issues](https://github.com/ademant/dansal/issues)
 - **Quellcode**: Dieses Repository
 - **Lizenz**: MIT
-

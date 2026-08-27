@@ -88,10 +88,10 @@ Jede Veranstaltung hat eine Pinnwand für:
 2. Nachricht und Kontakt-Daten eingeben
 3. E-Mail verifizieren
 4. Die Nachricht mit Kontaktdaten werden erst jetzt weitergeleitet
-5. 
+
 ## 🌍 Mehrsprachigkeit
 
-dansal unterstützt 8 Sprachen. Sprache ändern über:
+dansal unterstützt 12 Sprachen. Sprache ändern über:
 - Sprachauswahl in der Navigationsleiste (wird in einem Cookie gespeichert)
 - Automatische Erkennung der Browsersprache (für neue Besucher)
 
