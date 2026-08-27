@@ -13,6 +13,8 @@ Während [Administration](Administration) beschreibt, *wie* eine Instanz aufgese
 
 Nur **dansal** hält die eigentlichen Nutzdaten (Veranstaltungen, Orte, Organisationen, Musiker, Anleiter, Nutzerkonten – siehe [Datenstruktur](Datenstruktur)). Die drei anderen Dienste sind alle Clients davon: **dansal-web** liest über die REST-API und rendert daraus HTML bzw. ActivityPub-Antworten, **dansal-webmin** ist eine reine Verwaltungsoberfläche für dieselben Daten, **dansal-doc** hat mit den eigentlichen Veranstaltungsdaten gar nichts zu tun.
 
+![](dansal_overview_architektur.jpg)
+
 ```mermaid
 flowchart TB
     Browser["Browser / Fediverse-Server"]
