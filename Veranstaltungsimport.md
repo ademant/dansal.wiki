@@ -10,6 +10,8 @@ Kleinere Organisatoren, die keine Website mit Veranstaltungsmanagement nutzen, k
 
 Einzelne Veranstaltungen können außerdem anonym vorgeschlagen werden, ganz ohne eigene Website oder Benutzerkonto.
 
+![](dansal_overview_import.jpg)
+
 ## iCal-/JSON-Feed für regelmäßige Importe
 
 Intern als **Feed** bezeichnet, wird jeder Link verwaltet, über den regelmäßig neue Veranstaltungen veröffentlicht werden. Neben iCal wird auch JSON oder RSS als Format unterstützt – die Verarbeitung ist weitgehend identisch, lediglich für die Zuordnung der einzelnen Felder kommen je nach Format leicht angepasste Routinen zum Einsatz (siehe [Datenstruktur](Datenstruktur#ical-json-quellen-feeds) für die Felder eines Feeds).
