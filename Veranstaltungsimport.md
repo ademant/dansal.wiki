@@ -1,6 +1,7 @@
 Veranstaltungen können über verschiedene Pfade in die Datenbank gelangen:
 * regelmäßig über einen iCal-/JSON-Feed
 * einmalig über einen iCal-Link für eine einzelne Veranstaltung
+* direkter Push über die REST-API, z. B. durch ein WordPress-Plugin
 * manuelle Eingabe durch einen angemeldeten Nutzer
 * anonymer Vorschlag ohne Benutzerkonto
 
@@ -37,6 +38,17 @@ Damit ein und dieselbe Veranstaltung nicht mehrfach angelegt wird (z. B. weil si
 3. **Ort + Uhrzeit** – sonst, sofern der Ort erkannt wurde: dieselbe Örtlichkeit und ein Startzeitpunkt innerhalb von ±3 Stunden gelten als dieselbe Veranstaltung, unabhängig vom Titel (Titel ändern sich über die Zeit oft, z. B. von „Programm folgt" zu einer bestätigten Band-Ankündigung)
 4. **Titel + Uhrzeit** – konnte der Ortsname nicht auf einen Ort in der Datenbank abgebildet werden (z. B. bei einer nur stadtweiten Angabe im Feed), wird stattdessen nach gleichem Titel und Startzeitpunkt innerhalb ±3 Stunden gesucht
 5. **Unsichere Fälle** – treffen auch diese Stufen nicht zu, wird die Veranstaltung neu angelegt, aber gemeinsam mit einer möglichen Dublette zur manuellen Prüfung markiert. Ein Administrator entscheidet dann über die vorhandene Zusammenführen-Funktion, ob beide Einträge zusammengehören
+
+## REST API (Push statt Pull)
+
+Während ein Feed von dansal aus regelmäßig abgeholt wird (Pull), lässt sich derselbe Datenbestand auch umgekehrt direkt über die REST-API befüllen (Push): Ein externes System meldet neue oder geänderte Veranstaltungen aktiv an dansal, statt darauf zu warten, dass dansal die nächste Feed-Aktualisierung abruft. Das ist z. B. der Weg, den das WordPress-Plugin **wp-dansal** nutzt, um Veranstaltungen aus einer WordPress-Terminverwaltung direkt in dansal zu übernehmen.
+
+Für diesen Weg wird ein **Publisher-Konto** benötigt – ein Dienstkonto, das per API-Schlüssel statt per Login authentifiziert wird und Veranstaltungen für eine bestimmte Organisation anlegen/bearbeiten darf (siehe Rolle „Publisher" in der [Rollenübersicht](Home#rollenübersicht)). Damit ein Plugin dieses Konto nicht von Hand eingerichtet bekommen muss:
+
+1. Ein Administrator erstellt einen speziellen **Publisher-Einladungslink**, gebunden an eine Organisation
+2. Das Plugin löst diesen Link maschinell ein und erhält dabei automatisch ein neues Dienstkonto samt API-Schlüssel zurück – ganz ohne manuelle Einrichtung eines Kontos
+3. Optional kann das Plugin dabei einen eigenen öffentlichen Schlüssel mitschicken; der API-Schlüssel wird dann für dieses eine Gerät verschlüsselt zurückgegeben, statt im Klartext zu übertragen
+4. Mit dem API-Schlüssel als Bearer-Token kann das Plugin anschließend eigenständig Veranstaltungen anlegen, ändern und den Schlüssel bei Bedarf selbst erneuern oder widerrufen (z. B. beim Deinstallieren des Plugins)
 
 ## iCal-Import einer einzelnen Veranstaltung
 
