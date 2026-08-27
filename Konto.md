@@ -93,7 +93,7 @@ Ein neues Konto entsteht auf einem von zwei grundsätzlich verschiedenen Wegen. 
 
 ### Registrierung: der Weg über die Warteschlange
 
-Eine Registrierung ist für Personen gedacht, die (noch) kein bestehendes Mitglied persönlich kennen, das für sie bürgen könnte. Sie meldet sich selbst über die öffentliche Registrierungsseite an und wartet auf Prüfung:
+Eine Registrierung ist für Personen gedacht, die (noch) kein bestehendes Mitglied persönlich kennen, das für sie bürgen könnte. Sie meldet sich selbst über die öffentliche Registrierungsseite an und wartet auf Prüfung. Da dieses Formular ganz ohne bestehendes Konto erreichbar ist, ist es mehrschichtig gegen automatisierten Missbrauch abgesichert – siehe [Spamschutz](Spamschutz):
 
 1. Registrierungsformular ausfüllen — entweder **einer bestehenden Organisation beitreten** oder **eine neue Organisation vorschlagen** (diese wird erst bei Genehmigung tatsächlich angelegt)
 2. E-Mail-Adresse (oder Telegram) verifizieren — Link ist 72 Stunden gültig
