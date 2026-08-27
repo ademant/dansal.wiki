@@ -1,60 +1,117 @@
-# Konto, Anmeldung & Rollen
+# Konto & Anmeldung
 
-## 🔑 Konto erstellen
-Ein normales Konto zum Verwalten von Veranstaltungen, muss mindestens einer Organisation zugeordnet sein. Es lassen sich dann nur Veranstaltungen für diese Organisation erstellen oder verändern.
+Diese Seite beschreibt, welche Anmeldemethoden ein dansal-Konto unterstützt und wie sich ein neues Konto einrichten lässt. Für die Berechtigungen der einzelnen Rollen (admin/publisher/user) siehe die Tabelle „Rollenübersicht" auf der [Startseite](Home).
 
-Es gibt zwei Wege, ein Konto zu erhalten:
-1. **Selbstregistrierung**: Eine Anfrage stellen, die von einem Administrator bestätigt wird
-2. **Einladungslink**: Ein bereits bestehender Benutzer oder Administrator kann dir einen Link oder QR-Code zur Registrierung geben
+## Anmeldemethoden im Überblick
 
-Bei der Selbstregistrierung kann entweder eine existierende Organisation beigetreten werden oder eine neue eingetragen werden. Diese neue Organisation wird erst angelegt, wenn die Anfrage bewilligt wurde.
+Ein Konto ist nicht auf eine einzige Anmeldemethode festgelegt: Beim Einrichten wird eine bevorzugte Methode gewählt, weitere lassen sich jederzeit in den Profileinstellungen ergänzen (z. B. mit Passkey starten und später zusätzlich ein Passwort als Backup hinterlegen).
 
-### Selbst-Onboarding über den Einladungslink
+| Methode | Kurz | Eigenständiger Login? |
+|---|---|---|
+| [Passwort](#passwort) | E-Mail/Anzeigename + Passwort | ✅ |
+| [Passkey](#passkey-webauthn) | Gerätegebundener kryptografischer Schlüssel, oft per Fingerabdruck/Face-ID entsperrt | ✅ |
+| [Magic Link](#magic-link-e-mail-telegram-matrix) | Einmal-Link per E-Mail, Telegram oder Matrix | ✅ |
+| [TOTP](#totp-zweiter-faktor) | Code aus einer Authenticator-App | nur als 2. Faktor zum Passwort |
 
-Öffnest du einen Einladungslink, richtest du dein Konto in einem Schritt selbst ein:
-1. **Anzeigename** eingeben (frei wählbar, kein Klarname nötig)
-2. **E-Mail-Adresse** eingeben – ist sie bereits vom Einladenden vorgegeben, ist das Feld nur lesbar
-3. **Bevorzugte Anmeldemethode** wählen:
-   - **🔑 Passkey** (voreingestellt, falls dein Gerät/Browser das unterstützt): Erstellung direkt im Browser, kein Passwort nötig
-   - **🔒 Passwort**: klassisches Passwort mit Bestätigung
-4. Absenden – du bist danach sofort eingeloggt und landest auf der Startseite
+### Passwort
 
-Ein **zweiter oder dritter Anmeldeweg** (z. B. zusätzlicher Passkey, TOTP-App, oder das Verknüpfen von Telegram/Matrix für Magic Links) wird nicht beim Onboarding, sondern **danach in den Profileinstellungen** unter „Konto/Einstellungen“ eingerichtet. So lässt sich z. B. mit Passkey starten und später zusätzlich ein Passwort oder TOTP als Backup hinzufügen.
+Die klassische Anmeldung mit E-Mail-Adresse (oder Anzeigename) und Passwort.
 
-Jeder über einen Einladungslink erstellte Account erhält automatisch die Rolle **user** (für höhere Rollen wie publisher/admin muss ein Administrator die Rolle nachträglich anpassen).
+**Vorteile**
+* vertraut, funktioniert auf jedem Gerät ohne Vorbereitung
+* keine Abhängigkeit vom ursprünglichen Gerät — Login von überall mit dem richtigen Passwort
 
-## 🔐 Anmeldemethoden
+**Nachteile**
+* kann erraten, wiederverwendet oder durch Phishing abgegriffen werden
+* Sicherheit hängt vollständig davon ab, ein starkes, einzigartiges Passwort zu wählen (Passwortmanager empfohlen)
+* ohne zusätzliches [TOTP](#totp-zweiter-faktor) kein zweiter Schutzfaktor
 
-Benutzer, die Veranstaltungen verwalten möchten, haben mehrere Möglichkeiten zur Anmeldung:
+### Passkey (WebAuthn)
 
-- **Klassisches Passwort**: Anmeldung mit E-Mail/Anzeigename und Passwort, wie bei vielen anderen Diensten
-- **TOTP**: Eine TOTP-Authenticator-App kann als zweiter Faktor verwendet werden
-- **Magic Link**: Wenn E-Mail, Telegram oder Matrix hinterlegt und verifiziert ist, wird ein einmaliger Anmeldelink an diese Adresse gesendet
-- **Passkey**: Ein moderner Passkey, sicher auf deinem Gerät gespeichert
+Ein Passkey wird sicher auf dem Gerät gespeichert und beim Anmelden per Fingerabdruck, Gesichtserkennung oder Geräte-PIN freigegeben. dansal sieht dabei nie die biometrischen Daten selbst, sondern nur den daraus abgeleiteten kryptografischen Schlüssel.
 
-Nur mit einem Passkey ist es möglich, Veranstaltungen ohne E-Mail-Adresse oder Anzeigename zu verwalten.
+**Vorteile**
+* kein Passwort zu merken oder zu verlieren
+* phishing-resistent, da der Schlüssel fest an die Domain gebunden ist und auf einer gefälschten Seite nicht funktioniert
+* einzige Methode, mit der ein Konto komplett ohne E-Mail-Adresse und ohne Anzeigename nutzbar ist
 
-> 📱 **Biometrische Anmeldung (Fingerabdruck/Face ID)**: Auf dem Smartphone nutzt ein Passkey automatisch den biometrischen Sensor deines Geräts. Beim Erstellen oder Verwenden eines Passkeys fragt dein Betriebssystem nach Fingerabdruck, Gesichtserkennung oder Geräte-PIN – dansal selbst sieht oder speichert dabei niemals biometrische Daten, sondern nur den daraus erzeugten kryptografischen Schlüssel.
->
-> ⚠️ **Firefox auf Android**: Passkeys funktionieren dort aktuell nicht zuverlässig, da Firefox für Android (im Gegensatz zu Chrome, Samsung Internet u. a.) die Android-Credential-Manager-Schnittstelle noch nicht unterstützt. Falls beim Anlegen oder Nutzen eines Passkeys kein Fingerabdruck-/Face-ID-Dialog erscheint, bitte stattdessen die Anmeldemethode **🔒 Passwort** wählen.
+**Nachteile**
+* an das Gerät gebunden, auf dem er erstellt wurde — für ein zweites Gerät muss dort ein eigener Passkey angelegt werden
+* auf manchen mobilen Browsern (z. B. DuckDuckGo unter Android) aktuell nicht zuverlässig unterstützt
+* geht das einzige Gerät verloren oder ist defekt, ohne dass eine zweite Anmeldemethode hinterlegt wurde, ist der Kontozugriff weg (Wiederherstellung dann nur noch über einen Administrator, siehe unten)
 
-## 👤 Kontotypen & Rollen
+### Magic Link (E-Mail, Telegram, Matrix)
 
-| Rolle | Berechtigungen |
-|---|---|
-| **admin** | Voller Zugriff auf alle Funktionen und Einstellungen |
-| **publisher** | Veranstaltungen erstellen/bearbeiten, Orte und Musiker verwalten |
-| **user** | Veranstaltungen nur für die eigene Organisation erstellen |
+Ein einmaliger Anmeldelink wird an eine verifizierte E-Mail-Adresse, einen Telegram- oder einen Matrix-Account geschickt. Der Link ist 15 Minuten gültig und nach einmaliger Nutzung verbraucht.
 
-## ⚙️ Profileinstellungen
+**Vorteile**
+* kein Passwort nötig
+* funktioniert auf jedem Gerät, solange Zugriff auf den verknüpften Kanal besteht
+* praktischer Notfallweg: verliert jemand alle anderen Anmeldemöglichkeiten, kann ein Administrator einen neuen Magic Link ausstellen, mit dem sich das Konto zurückholen und neu absichern lässt
 
-- **Persönliche Daten**: Anzeigename, E-Mail
-- **Benachrichtigungseinstellungen**: E-Mail-, Telegram-, Matrix-Benachrichtigungen
-- **Spracheinstellungen**: Standardsprache festlegen
-- **Kontosicherheit**: Passwort ändern, Passkeys verwalten
-- **Verknüpfte Konten**: Telegram, Matrix, Mastodon usw. verbinden
+**Nachteile**
+* im Moment des Logins wird tatsächlicher Zugriff auf Postfach/Messenger benötigt — bei Verzögerung (Link liegt z. B. im Spamordner) muss ein neuer Link angefordert werden
+* wer Zugriff auf den verknüpften E-Mail- oder Messenger-Account hat, kann sich damit auch bei dansal anmelden — die Sicherheit des dansal-Kontos ist an die Sicherheit dieses externen Kontos gekoppelt
+
+### TOTP (zweiter Faktor)
+
+Eine Authenticator-App erzeugt zeitbasierte Einmalcodes, die zusätzlich zum Passwort abgefragt werden.
+
+**Vorteile**
+* erhöht die Sicherheit eines Passwort-Logins deutlich, auch wenn das Passwort einmal geleakt sein sollte
+* funktioniert offline mit jeder Standard-Authenticator-App
+
+**Nachteile**
+* kein eigenständiger Anmeldeweg, sondern nur in Kombination mit einem Passwort nutzbar
+* geht das Gerät mit der Authenticator-App verloren, hilft nur ein Reset über einen Administrator (Magic Link)
+
+### Zusätzlich: Client-Zertifikat (mTLS) für Webmin
+
+Die separate Admin-Oberfläche **Webmin** kann zusätzlich per mTLS-Client-Zertifikat abgesichert werden – unabhängig von den oben genannten Methoden für normale Konten. Details zur Einrichtung siehe [Administration](Benutzer/Administration).
+
+**Vorteile**
+* sehr widerstandsfähig gegen Phishing und Passwortdiebstahl, da ohne gültiges Zertifikat technisch kein Zugriff möglich ist
+* kein Passwort nötig für den Zugriff auf die sicherheitskritische Admin-Oberfläche
+
+**Nachteile**
+* nur für Webmin gedacht, kein Ersatz für die normale Kontoanmeldung
+* ein Administrator muss das Zertifikat manuell ausstellen und sicher (z. B. per verschlüsselter `.p12`-Datei) an die Person übergeben
+* Geräteverlust erfordert einen manuellen Widerruf und eine Neuausstellung durch einen Administrator
+
+## Registrierung vs. Einladung
+
+Ein neues Konto entsteht auf einem von zwei grundsätzlich verschiedenen Wegen. Der Unterschied liegt darin, **wer den Vorgang anstößt** und ob dabei ein Administrator zustimmen muss:
+
+| | Registrierung (Selbstbewerbung) | Einladung |
+|---|---|---|
+| **Wer startet?** | die neue Person selbst | ein bereits bestehendes Mitglied (oder ein Administrator) |
+| **Admin-Freigabe nötig?** | ✅ ja | ❌ nein |
+| **Dauer** | Stunden bis Tage | Minuten |
+| **Gültigkeit des Links** | 72 Stunden zur E-Mail-Bestätigung, danach 48 Stunden für den Einrichtungslink | ca. 15 Minuten (QR-Code/Link) |
+| **Rolle danach** | vom Administrator frei wählbar bei der Freigabe | automatisch `user` (kann danach von einem Admin angepasst werden) |
+| **Typischer Einsatz** | fremde Person ohne persönlichen Kontakt zu bestehenden Mitgliedern | jemand, der bereits vor Ort ist oder einem Mitglied bekannt ist (z. B. beim Tanzabend direkt QR-Code zeigen) |
+
+### Registrierung: der Weg über die Warteschlange
+
+Eine Registrierung ist für Personen gedacht, die (noch) kein bestehendes Mitglied persönlich kennen, das für sie bürgen könnte. Sie meldet sich selbst über die öffentliche Registrierungsseite an und wartet auf Prüfung:
+
+1. Registrierungsformular ausfüllen — entweder **einer bestehenden Organisation beitreten** oder **eine neue Organisation vorschlagen** (diese wird erst bei Genehmigung tatsächlich angelegt)
+2. E-Mail-Adresse (oder Telegram) verifizieren — Link ist 72 Stunden gültig
+3. Ein Administrator prüft die Anfrage im Dashboard und genehmigt oder lehnt sie ab
+4. Nach Genehmigung erhält die Person einen Einrichtungslink (48 Stunden gültig, vom Administrator bei Bedarf erneut versendbar) und richtet ihr Konto damit selbst ein
+
+Dieser Einrichtungslink am Ende der Registrierung ist technisch derselbe Mechanismus wie eine direkte Einladung — der Unterschied ist also nicht das Endstück, sondern die vorausgehende Warteschlange samt Admin-Prüfung.
+
+### Einladung: der direkte Weg
+
+Eine Einladung überspringt die Warteschlange komplett, weil ein bestehendes Mitglied (oder ein Administrator) für die neue Person bereits bürgt:
+
+1. Ein Mitglied öffnet die Nutzerverwaltung und erstellt eine Einladung für seine Organisation
+2. Ein QR-Code bzw. Link erscheint, gültig für ca. 15 Minuten, und wird direkt gezeigt oder per Messenger geteilt
+3. Die neue Person öffnet den Link, wählt ihre Anmeldemethode und ist danach sofort eingeloggt — ohne E-Mail-Bestätigung, ohne Admin-Freigabe
+
+Anzeigename und E-Mail-Adresse sind bei diesem Weg optional. In Kombination mit einem Passkey lässt sich so ein vollständig anonymes Konto einrichten, das nur über das Gerät zugänglich ist, auf dem der Passkey erstellt wurde — praktisch, aber mit dem Risiko, dass ohne zweite Anmeldemethode auf einem weiteren Gerät der Zugriff bei Geräteverlust verloren geht.
 
 ---
 
-**Weiter zu**: [Benutzer/Veranstaltungen](Benutzer/Veranstaltungen) | [Benutzer](Benutzer)
-
+**Fehler gefunden?** Melde es auf [GitHub](https://github.com/ademant/dansal/issues)
