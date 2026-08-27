@@ -39,6 +39,17 @@ Ausnahmen:
 * E-Mail-Adressen werden für einzelne Aktionen verifiziert, um Spam zu vermeiden. Die E-Mail-Adresse wird sofort nach Verifizierung gelöscht.
 * Zur Nutzung der Pinnwand wird die E-Mail-Adresse so lange gespeichert, wie der Eintrag vorhanden ist. Die Einträge sind auf eine Veranstaltung bezogen und werden nach der Veranstaltung gelöscht (3 Tage als Regel; Fundbüro-Einträge bis zu 30 Tage nach der Veranstaltung).
 
+## Weitere Themen
+
+| Seite | Inhalt |
+|---|---|
+| [Datenstruktur](Datenstruktur) | Wie Veranstaltungen, Orte, Organisationen, Musiker und Anleiter zusammenhängen |
+| [Veranstaltungsimport](Veranstaltungsimport) | Wie Veranstaltungen per Feed, iCal-Link, manuell oder anonym in dansal gelangen |
+| [Veranstaltungsexport](Veranstaltungsexport) | iCal-/RSS-/JSON-Abos, Fediverse-Anbindung und Einbettung per iFrame |
+| [Konto](Konto) | Anmeldemethoden im Vergleich sowie der Unterschied zwischen Registrierung und Einladung |
+| [Spamschutz](Spamschutz) | Die mehrschichtige Absicherung von Veranstaltungsvorschlag und Registrierung gegen Bots |
+| [Administration](Administration) | Eine eigene Instanz mit systemd, nginx und lokalem Mailserver betreiben |
+
 ## Mehr erfahren
 
 Diese Seite beschreibt dansal als Software – Funktionen, die für jede dansal-Instanz gelten. Eine Anleitung zur Nutzung einer konkreten dansal-Instanz (Veranstaltung vorschlagen, Pinnwand nutzen usw.) findest du direkt auf der jeweiligen Instanz selbst, meist verlinkt im Footer unter „Hilfe“.
