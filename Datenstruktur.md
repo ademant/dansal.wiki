@@ -84,7 +84,7 @@ Um die Räume auch visuell darzustellen, kann einem Gebäude ein Lageplan hinter
 
 Als Bezeichnung wird bewusst „Organisation" statt „Verein" verwendet, da die Balfolk-Szene unterschiedlich organisiert ist: mal ein eingetragener Folkclub, mal ein loser Balfolk-Kreis, mal auch nur eine einzelne Person, die vor Ort Tanzabende ermöglicht.
 
-* Name, Kurzname (wird für die Veröffentlichung im Fediverse/Mastodon verwendet)
+* Name, Kurzname (wird für die Veröffentlichung im Fediverse/Mastodon verwendet – jede Organisation ist dort ein eigener, folgbarer Account, siehe [Veranstaltungsexport](Veranstaltungsexport#fediverse-activitypub))
 * Beschreibung (Markdown wird unterstützt), Profil- und Bannerbild
 * Webseite mit weitergehenden Informationen
 * Ansprechperson und Kontakt-E-Mail-Adresse

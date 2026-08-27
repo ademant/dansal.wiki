@@ -10,6 +10,8 @@ Kleinere Organisatoren, die keine Website mit Veranstaltungsmanagement nutzen, k
 
 Einzelne Veranstaltungen können außerdem anonym vorgeschlagen werden, ganz ohne eigene Website oder Benutzerkonto.
 
+Der umgekehrte Weg – wie Veranstaltungen aus dansal wieder heraus- und in andere Kalender, das Fediverse oder fremde Webseiten gelangen – ist auf der Seite [Veranstaltungsexport](Veranstaltungsexport) beschrieben.
+
 ## iCal-/JSON-Feed für regelmäßige Importe
 
 Intern als **Feed** bezeichnet, wird jeder Link verwaltet, über den regelmäßig neue Veranstaltungen veröffentlicht werden. Neben iCal wird auch JSON oder RSS als Format unterstützt – die Verarbeitung ist weitgehend identisch, lediglich für die Zuordnung der einzelnen Felder kommen je nach Format leicht angepasste Routinen zum Einsatz (siehe [Datenstruktur](Datenstruktur#ical-json-quellen-feeds) für die Felder eines Feeds).
@@ -86,7 +88,7 @@ Diese Wege lassen sich auch kombinieren, da eine Vorlage selbst wiederum einer O
 
 ## Anonymer Vorschlag
 
-Über die Vorschlagsseite wird der Besucher in einem sechsteiligen Formular durch die wichtigsten Angaben zu einer Veranstaltung geführt (Titel/Art, Datum/Eintritt, Ort/Raum, Details, Zeitplan, Kontakt).
+Über die Vorschlagsseite wird der Besucher in einem sechsteiligen Formular durch die wichtigsten Angaben zu einer Veranstaltung geführt (Titel/Art, Datum/Eintritt, Ort/Raum, Details, Zeitplan, Kontakt). Da dieses Formular ganz ohne Konto erreichbar ist, ist es mehrschichtig gegen automatisierten Missbrauch abgesichert – siehe [Spamschutz](Spamschutz).
 
 Der Vorschlag wird erst an die Administratoren weitergeleitet, wenn der anonyme Besucher mindestens eine funktionierende E-Mail-Adresse hinterlegt und verifiziert hat. Per E-Mail erhält er dazu zwei Links: einen zur Verifizierung und einen für spätere Änderungen.
 

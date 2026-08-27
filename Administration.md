@@ -124,7 +124,7 @@ Eigene Anpassungen an nginx sollten möglichst in einer separaten Datei erfolgen
 
 ## E-Mail-Versand mit dem lokalen Standard-Mailserver
 
-dansal verschickt E-Mails für Verifizierungslinks (Veranstaltungsvorschläge, Pinnwand-Einträge, Passwort-Zurücksetzen) und für Einladungen. Für den Versand gibt es zwei gleichwertige Wege, konfiguriert in `config.yaml` (API) bzw. `web.yaml` (Frontend):
+dansal verschickt E-Mails für Verifizierungslinks (Veranstaltungsvorschläge, Pinnwand-Einträge, Passwort-Zurücksetzen) und für Einladungen. Wie viele dieser Verifizierungs-Mails in kurzer Zeit verschickt werden dürfen, ist serverseitig gedrosselt – siehe [E-Mail-Versandbremse](Spamschutz#e-mail-versandbremse). Für den Versand gibt es zwei gleichwertige Wege, konfiguriert in `config.yaml` (API) bzw. `web.yaml` (Frontend):
 
 * **Externer SMTP-Server**: `smtp.host`/`smtp.port`/`smtp.username`/`smtp.password`
 * **Lokaler MTA** (Standardfall bei einem selbst betriebenen Server mit installiertem Postfix): `smtp.sendmail`, ein Pfad zu einem `sendmail`-kompatiblen Kommando (üblicherweise `/usr/sbin/sendmail`), das Postfix mitbringt. dansal ruft dieses Kommando lokal auf, statt eine Netzwerkverbindung zu einem SMTP-Server aufzubauen.
