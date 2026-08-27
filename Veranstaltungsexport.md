@@ -4,6 +4,8 @@ Genauso wie Veranstaltungen importiert werden können (siehe [Veranstaltungsimpo
 * **ActivityPub** – Veranstaltungen und Organisationen im Fediverse abonnieren (z. B. über Mastodon)
 * **Einbettung** – fertige Widgets zum Einbinden auf der eigenen Webseite per iFrame
 
+![](dansal_overview_export.jpg)
+
 ## iCal-/RSS-/JSON-Export
 
 Jede Veranstaltungsübersicht lässt sich als klassischer Abo-Link abrufen, den ein Kalenderprogramm oder Feed-Reader regelmäßig selbst neu einliest. Unterstützt werden drei Formate über die Dateiendung:
