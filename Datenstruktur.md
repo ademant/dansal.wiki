@@ -1,5 +1,7 @@
 # Datenmodell von dansal
 
+![](dansal_overview_datastructure.jpg)
+
 Als Veranstaltungsplattform ist die **Veranstaltung** das zentrale Element. Damit wiederkehrende Angaben nicht bei jeder Veranstaltung neu erfasst werden müssen, sind Informationen, die mehrere Veranstaltungen gemeinsam nutzen, in eigene Objekte ausgelagert und werden mit der Veranstaltung nur verknüpft.
 
 ## Kernobjekte
