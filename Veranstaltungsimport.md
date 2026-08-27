@@ -38,7 +38,38 @@ Damit ein und dieselbe Veranstaltung nicht mehrfach angelegt wird (z. B. weil si
 
 ## iCal-Import einer einzelnen Veranstaltung
 
-Sowohl beim anonymen Vorschlag als auch als angemeldeter Nutzer lassen sich in einer leeren Veranstaltungsmaske über einen iCal-Link Daten importieren. Die Angaben aus der iCal-Datei werden vorausgefüllt, sodass nur noch die fehlenden Informationen von Hand ergänzt werden müssen.
+Sowohl beim anonymen Vorschlag als auch als angemeldeter Nutzer lassen sich in einer leeren Veranstaltungsmaske über einen iCal-Link Daten importieren.
+
+### iCal-Beispiel
+
+Hier ein Beispiel für eine iCal-Datei mit den wichtigsten Feldern, die von dansal importiert werden:
+
+```
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//FolkClub Berlin//Balfolk Tanzabend//DE
+BEGIN:VEVENT
+UID:20260827-balfolk-berlin-001@folkclub.example
+DTSTART:20260915T193000
+DTEND:20260915T230000
+SUMMARY:Balfolk Tanzabend mit Live-Musik
+DESCRIPTION:Monatlicher Balfolk-Abend mit wechselnden Musikgruppen. \n\nEintritt: 12 € (ermäßigt 8 €)\nOrt:Großer Saal\n\nMehr Infos: https://folkclub-berlin.de/events/2026-09-15
+LOCATION:FolkClub Berlin, Musterstraße 42, 10117 Berlin
+URL:https://folkclub-berlin.de/events/2026-09-15
+ORGANIZER:mailto:info@folkclub-berlin.de
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
+```
+
+**Wichtige Felder für den Import:**
+- **UID**: Eindeutige Identifikation (wird für die Deduplikation verwendet)
+- **DTSTART/DTEND**: Start- und Endzeitpunkt
+- **SUMMARY**: Titel der Veranstaltung
+- **DESCRIPTION**: Beschreibung (kann Markdown- oder HTML-Tags enthalten)
+- **LOCATION**: Ortsangabe (wird mit bestehenden Orten abgeglichen)
+- **URL**: Link zur Original-Veranstaltung
+- **ORGANIZER**: Kontakt-E-Mail des Veranstalters Die Angaben aus der iCal-Datei werden vorausgefüllt, sodass nur noch die fehlenden Informationen von Hand ergänzt werden müssen.
 
 Der Link zur iCal-Datei wird in der Veranstaltung gespeichert, sodass spätere Aktualisierungen erneut eingelesen und übernommen werden können.
 
