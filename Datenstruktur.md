@@ -1,181 +1,163 @@
-Als Veranstaltungsplattform sind Veranstaltungen das zentrale Element. Um verschiedene Daten besser verwalten zu können, die übergreifend genutzt werden, sind die Daten in verschiedene Objekte unterteilt:
-* **Veranstaltung** umfasst konkrete Information, wie Datum/Uhrzeit und Beschreibung
-* **Ort**: An einem Ort werden häufiger Veranstaltungen durchgeführt, so dass deren Eigenschaften, wie Adresse (Koordinaten für Kartendarstellung), Parkplatzsituation und Tanzboden nur einmal eingetragen werden müssen. Diese werden dann für alle Veranstaltungen an diesem Ort durchgereicht.
-* **Organisation** oder Folkclub oder vereinsfreie Balfolk-Personen, die Veranstaltungen durchführen und teils verschiedene Räume nutzen können. Primär die Kontaktdaten werden der Veranstaltung weitergereicht.
-* **Musiker** umfassen zusätzliche Informationen zu der eingeladenen Gruppe mit Verweis auf zentrale Datenbanken wie MusicBrainz.
-* **Anleiter** sowohl für Tanz als auch Musik werden Anleiter erfasst, die einer Veranstaltung zugeordnet werden können.
+# Datenmodell von dansal
 
-Neben diesen offensichtlichen Objekten gibt es noch weitere, die einzelne Veranstaltungen erweitern können:
-* **Tabelle mit Eintrittspreisen**, wenn neben normalem Eintritt auch ermäßigter Eintritt möglich ist oder Vorverkaufspreise existieren
-* **Zeitplan**, wenn eine Veranstaltung mehrere zeitlich getrennte Abschnitte umfasst und evtl. auch mehrere Räume umfasst, kann ein Zeitplan angelegt werden.
-* **iCal-Quellen** Einzelne Webseiten bieten ical-Links an, in denen zukünftige Termine veröffentlicht werden und mit dansal importiert werden können. Diese Quellen werden entsprechend verwaltet.
-* **Vorlagen**, um Veranstaltungen vereinfacht zu erstellen, in der schon wichtige Daten enthalten sind.
-* **Serien** bestehen aus verschiedenen gleichartigen Veranstaltungen. Eine Serie bietet einige Vereinfachungen an, um beispielsweise vereinfacht neue Termine zuzufügen.
+Als Veranstaltungsplattform ist die **Veranstaltung** das zentrale Element. Damit wiederkehrende Angaben nicht bei jeder Veranstaltung neu erfasst werden müssen, sind Informationen, die mehrere Veranstaltungen gemeinsam nutzen, in eigene Objekte ausgelagert und werden mit der Veranstaltung nur verknüpft.
 
-# Kernobjekte
-## Veranstaltungen
-Die ist das zentrale Objekt, welches mit anderen Objekten verknüpft werden kann. In einer Veranstaltung werden die Informationen erfasst, welche diese charakterisiert und andere Objekte mit dieser Veranstaltung verknüpft.
-Inhalt einer Veranstaltung:
-* Titel
-* Datum/Uhrzeit
-* Bild
-* Veranstaltungsart:
-** Ball: Tanzveranstaltung mit i.d.R. Live-Musik
-** Tanz/Musikworkshop: Veranstaltung, um Tanz oder Musikinstrument besser zu beherrschen
-** Festival: Größere Veranstaltung, oft über mehrere Tage und/oder mit mehreren Orten
-** Open Air: zusätzlich kann hierüber eine Veranstaltung als Open Air gekennzeichnet werden
-** Session: Speziell für Musiker, die das freie Zusammenspiel mit anderen Musikern üben wollen.
-** Konzert: Primär als Musikveranstaltung ohne Tanz gedacht.
-* Status:
-** Veröffentlicht: wird in Karten und Listen angezeigt
-** Abgesagt: Veranstaltungen sollten nicht gelöscht werden, sondern lieber als abgesagt markiert werden.
-* Beschreibung der Veranstaltung, die mit Markdown-Syntax und einfachen HTML-Elementen versehen werden können.
+## Kernobjekte
+
+* **Veranstaltung** – die konkrete Durchführung mit Datum/Uhrzeit, Beschreibung und allen weiteren Details
+* **Ort** – ein Gebäude (optional mit einzelnen Räumen), an dem regelmäßig Veranstaltungen stattfinden; Adresse, Koordinaten, Parkplatzsituation und Tanzboden werden dort einmal gepflegt und an alle Veranstaltungen an diesem Ort durchgereicht
+* **Organisation** – Folkclub, Verein oder auch einzelne Personen ohne Vereinsstruktur, die Veranstaltungen durchführen; primär werden Kontaktdaten an die Veranstaltung durchgereicht
+* **Musiker** – die eingeladene Gruppe oder Band, mit Verweisen auf zentrale Datenbanken wie MusicBrainz
+* **Anleiter** – Personen, die Tanz- oder Musikworkshops leiten und einer Veranstaltung zugeordnet werden können
+
+Daneben gibt es Zusatzobjekte, die einzelne Veranstaltungen erweitern oder ihre Verwaltung vereinfachen:
+
+* **Eintrittspreise** – eine Tabelle, wenn neben dem normalen Eintritt noch ermäßigte Tarife oder Vorverkaufspreise existieren
+* **Zeitplan** – wenn eine Veranstaltung aus mehreren zeitlich (und ggf. räumlich) getrennten Abschnitten besteht
+* **iCal-/JSON-Quellen** – externe Feeds, aus denen Veranstaltungen automatisch importiert werden
+* **Vorlagen** – vorausgefüllte Angaben, um neue Veranstaltungen schneller anzulegen
+* **Serien** – mehrere gleichartige Veranstaltungen, die sich z. B. regelmäßige neue Termine teilen
+
+---
+
+## Veranstaltung
+
+Die Veranstaltung ist das zentrale Objekt, mit dem alle anderen Objekte verknüpft werden können.
+
+**Grunddaten:**
+* Titel, Bild
+* Datum/Uhrzeit (Start, optional Ende)
+* Beschreibung, formatierbar mit Markdown und einfachen HTML-Elementen
 * Webseite als Link
-* Organisation als Link zum Veranstalter
-* Ort als Link zum Ort, mit Karteninformationen (wenn vorhanden, gezielt ein Raum)
-* Eintritt mit Auswahlmöglichkeit für kostenlose/spendenbasierte Veranstaltung oder mit Eintrittspreis (komplexere über Tabelle)
-* Buchungslink zur separaten Webseite für Ticketbuchung
-* Grobe Verfügbarkeit (Normal, nur noch begrenzte Tickets verfügbar oder schon ausverkauft)
-* Anzahl Gesamttickets
-* Tanzstil, mit einer Auswahl an Tanzstilen, die auf der Plattform vorgesehen sind.
-* Essen: Ob eigenes Essen erlaubt wird, Mitbringbuffet organisiert wird oder Essen vor Ort gekauft werden sollte
-* Getränke: Ebenso für Getränke, ob diese mitgebracht werden dürfen oder vor Ort gekauft werden müssen.
+* Organisation als Veranstalter
+* Ort (Gebäude oder – wenn vorhanden – gezielt ein einzelner Raum), inklusive Karteninformationen
 
-Zusätzlich zu diesen Informationen gibt es verschiedene Aktionen:
-* Klonen: Aus der vorhandenen Veranstaltung wird eine neue geklont. Lediglich Datum wird gelöscht und muss neu eingetragen werden.
-* Zusammenführen: Liegen zwei Kopien einer Veranstaltung vor, können bei zu einer Veranstaltung zusammengeführt werden.
-* Vorlage: Aus einer Veranstaltung kann eine Vorlage für neue Veranstaltungen oder für den automatischen Import über iCal-Links verwendet werden.
-* Terminserie: Die Veranstaltung kann als Basis einer Terminserie dienen oder die Veranstaltung kann einer existierenden Serie zugefügt werden.
-* Absagen: Veranstaltung wird als abgesagt markiert.
+**Status:**
+* *Veröffentlicht* – erscheint auf Karte und in Listen
+* *Abgesagt* – eine abgesagte Veranstaltung wird nicht gelöscht, sondern bleibt mit entsprechendem Hinweis sichtbar
 
-## Orte
-An einem Ort können viele Veranstaltungen über die Zeit durchgeführt werden, so dass die Eigenschaften des Ortes hier zentral verwaltet werden:
+**Kategorisierung über Tags:** Statt einzelner fester Ja/Nein-Felder wird eine Veranstaltung über ein Tag-System eingeordnet, das drei Kategorien kombiniert:
+
+| Kategorie | Bedeutung | Werte |
+|---|---|---|
+| Format | Art der Veranstaltung | Ball, Fest Noz, Session, Konzert, Festival, Open Air, Workshop, Musikkurs |
+| Typ | Art eines Workshops | Tanz-Workshop, Musiker-Workshop |
+| Niveau | Erwartetes Vorwissen | Anfänger, Fortgeschrittene, Profis |
+
+Eine Veranstaltung kann mehrere Tags gleichzeitig tragen (z. B. Ball + Workshop), da beides oft kombiniert stattfindet. Zusätzlich existiert ein separates, älteres Schwierigkeitsfeld speziell für Workshops (Anfänger/Fortgeschritten/Profi), das schrittweise durch die Niveau-Tags abgelöst wird.
+
+**Weitere Angaben:**
+* Tanzstil(e), ausgewählt aus der auf der Instanz gepflegten Liste an Tänzen
+* Eintritt: kostenlos, spendenbasiert oder mit Preis (für mehrere Preisstufen siehe [Eintrittspreise](#eintrittspreise))
+* Buchungslink zu einer externen Ticketseite
+* Grobe Verfügbarkeit: normal, nur noch begrenzt Tickets verfügbar, oder ausverkauft; optional Gesamtzahl der Tickets
+* Essen: eigenes Essen erlaubt, Mitbringbuffet organisiert, oder Essen wird vor Ort verkauft
+* Getränke: analog zu Essen, mitgebracht oder vor Ort erhältlich
+* Zeitplan, Eintrittspreis-Tabelle, Musiker und Anleiter als Verknüpfungen (siehe unten)
+
+**Aktionen auf einer Veranstaltung:**
+* **Klonen** – legt eine Kopie an, bei der nur das Datum gelöscht wird und neu eingetragen werden muss
+* **Zusammenführen** – zwei Datensätze derselben Veranstaltung (z. B. durch Doppelimport entstanden) werden zu einem zusammengeführt
+* **Als Vorlage speichern** – übernimmt die Angaben als [Vorlage](#vorlagen) für künftige Veranstaltungen oder den automatischen Import
+* **Terminserie** – die Veranstaltung wird Basis einer neuen [Serie](#serien) oder einer bestehenden Serie zugeordnet
+* **Absagen** – markiert die Veranstaltung als abgesagt, ohne sie zu löschen
+
+## Ort
+
+An einem Ort finden über die Zeit viele Veranstaltungen statt, daher werden seine Eigenschaften zentral an dieser einen Stelle gepflegt:
+
 * Name / Kurzname
-* Adresse (Strasse, PLZ, Ort, Land, ISO-Code, Bundesland)
-* Koordinaten zur Darstellung auf der Karte
-* (im Hintergrund) OSM-ID: ID in der Openstreetmap Datenbank
-* Barrierefreiheit: Rollstuhlgerecht, Hörschleife, Sehbehintertengerecht
-* Parkplatzsituation
-* Bodenbelag
-* Straßenschuhe erlaubt bzw. verboten.
-* Lageplan (bei mehreren Räumen)
-* zusätzliche Informationen
-* Räume werden unten nochmal detailierter beschrieben
-* Zuordnung zu einer oder mehreren Organisationen / Vereinen
+* Adresse (Straße, PLZ, Ort, Land inkl. ISO-Code, Bundesland/Region)
+* Koordinaten zur Darstellung auf der Karte, im Hintergrund verknüpft mit der OpenStreetMap-ID
+* Barrierefreiheit: rollstuhlgerecht, Induktionsschleife, sehbehindertengerecht
+* Parkplatzsituation, Bodenbelag, ob Straßenschuhe erlaubt oder verboten sind
+* Lageplan (bei mehreren Räumen) und weitere freie Zusatzinformationen
+* Zuordnung zu einer oder mehreren Organisationen
 
-Dieser Ort ist zunächst als Gebäude im System hinterlegt und für die meisten Veranstaltungen ist das Gebäude ausreichend, um die Tanzveranstaltung zu finden. Bei einzelnen Veranstaltungen macht es Sinn, einzelne Räume anzulegen. Dies sind in der Tabelle eigene Orte mit einer Eltern-Kind-Relation zu dem Gebäude. Jeder Raum ist zwingend einem Gebäude zugeordnet und kann sich in dem Bodenbelag, Kapazität, Größe und Barrierefreiheit unterscheiden.
+Ein Ort wird zunächst als **Gebäude** angelegt; für die meisten Veranstaltungen reicht das bereits aus. Bei Häusern mit mehreren Sälen lassen sich zusätzlich einzelne **Räume** anlegen – das sind eigenständige Orte mit einer Eltern-Kind-Beziehung zum Gebäude. Jeder Raum ist zwingend einem Gebäude zugeordnet und kann sich bei Bodenbelag, Kapazität, Größe und Barrierefreiheit vom Gebäude unterscheiden; Adresse, Koordinaten und Parkplatzangaben übernimmt er automatisch vom übergeordneten Gebäude.
 
-Um die Räume auch visuell darzustellen, kann einem Gebäude ein Lageplan hinterlegt werden, wo die einzelnen Räume markiert werden können.
+Um die Räume auch visuell darzustellen, kann einem Gebäude ein Lageplan hinterlegt werden, auf dem die einzelnen Räume markiert werden. Das ist besonders bei Festivals mit parallel stattfindenden Workshops in mehreren Räumen hilfreich.
 
-Dies kann bei einem Festival genutzt werden, um parallel stattfindende Workshops darzustellen.
+## Organisation
 
-## Organisationen
-Als Bezeichnung wird Organisation verwendet, da die Balfolk-Szene verschiedentlich organisiert ist: Mal sind es Folkclub, manchmal Balfolk-Vereine, manchmal aber auch nur einzelne Personen, die vor Ort Tanzen ermöglichen.
-* Name
-* Kurzname für Veröffentlichung in der Mastodon-Welt verwendet
-* Beschreibung (Markdown wird unterstützt)
-* Bannerbild
-* Profilbild
-* Webseite: Link zur eigenen Webseite mit weitergehenden Informationen
-* Kontaktperson, die für die Organisation ansprechbar ist
-* Kontakt E-Mail-Adresse, unter welche Kontakt mit dem Verein aufgenommen werden kann.
-* Wikidata ID, falls der Verein ein ID bei der Wikidata besitzt
-* Mastodon: Externer Mastodon-Account, über den Informationen verbreitet werden
-* Instagram-Profil
-* Facebook-Seite
-* Verschiedene Chat-Kanäle:
-** Telegram
-** Signal
-** WhatsApp
-** Threema
-** Matrix
-** Mailingliste
+Als Bezeichnung wird bewusst „Organisation" statt „Verein" verwendet, da die Balfolk-Szene unterschiedlich organisiert ist: mal ein eingetragener Folkclub, mal ein loser Balfolk-Kreis, mal auch nur eine einzelne Person, die vor Ort Tanzabende ermöglicht.
 
-Einer Organisation können verschiedene Nutzer zugewiesen werden, welche Objekte anlegen und verändern können, die dieser Organisation zugewiesen sind.
+* Name, Kurzname (wird für die Veröffentlichung im Fediverse/Mastodon verwendet)
+* Beschreibung (Markdown wird unterstützt), Profil- und Bannerbild
+* Webseite mit weitergehenden Informationen
+* Ansprechperson und Kontakt-E-Mail-Adresse
+* Wikidata-ID, falls vorhanden
+* Social Media: Mastodon, Instagram, Facebook
+* Chat-Kanäle: Telegram, Signal, WhatsApp, Threema, Matrix, Mailingliste
 
-Einer Organisation können mehrere Orte zugewiesen werden. Dies hat lediglich die Konsequenz, dass diese Orte von den Nutzern verwaltet werden können.
+Einer Organisation können mehrere Nutzer zugewiesen werden, die dann Veranstaltungen, Orte und andere Objekte dieser Organisation anlegen und verändern dürfen. Ebenso können einer Organisation mehrere Orte zugewiesen werden – das hat zur Folge, dass diese Orte ebenfalls von den Nutzern der Organisation verwaltet werden können.
 
 ## Musiker
-Musiker sind ein eigenständiges Objekt, das Veranstaltungen zugewiesen werden können. Die Plattform kann zwar eigene Informationen zu Musikern speichern, fokusiert sich aber auf Links zu anderen Seiten, da die Infos hier nicht zwangsweise aktualisiert werden:
-* Name
-* Kurzname
-* Herkunftsland
-* Gründungsjahr
-* Beschreibung
-* Genre
-* Biografie
-* Mitglieder
-* veröffentlichte Alben
-* Links zu sozialen Medien:
-** Mastodon
-** Instagram
-** Facebook
-** Soundcloud
-** Spotify
-** Deezer
-* Foto
-* Profilbild
-* Webseite
-* Kontakt E-Mail
-* Musicbrainz-ID (über Suchfeld zu ermitteln und zuzuweisen)
-* Wikidata-ID, wenn zu der Gruppe schon eine Wikidata-ID existiert
-* Discogs-ID, die über ein Suchfeld ermittelt werden kann.
+
+Musiker sind ein eigenständiges Objekt, das einer Veranstaltung zugewiesen werden kann. Die Plattform speichert zwar eigene Angaben, setzt aber vor allem auf Verlinkung zu externen Datenbanken, da Informationen dort aktueller gehalten werden als hier von Hand:
+
+* Name, Kurzname, Herkunftsland, Gründungsjahr
+* Beschreibung, Genre, Biografie, Mitglieder, veröffentlichte Alben
+* Foto und Profilbild
+* Webseite, Kontakt-E-Mail
+* Social Media & Streaming: Mastodon, Instagram, Facebook, Soundcloud, Spotify, Deezer
+* Externe IDs, die über ein Suchfeld ermittelt und zugewiesen werden können: MusicBrainz-ID, Wikidata-ID, Discogs-ID
 
 ## Anleiter
-Um auch für Schulungstermine Namen anbieten zu können, werden auch Anleiter als Objekte verwaltet, auch wenn diese deutlich weniger Informationen umfassen können:
-* Name
-* Biografie
-* Webseite
-* Kontakt E-Mail
-* Mastodon
-* Instagram
-* Facebook
-* Profilbild
 
-# Zusatzobjekte
-## Nutzer
-Für die Verwaltung der Objekte existieren Nutzer, die neue Objekte anlegen und verändern können.
+Für Tanz- und Musikschulungen werden Anleiter ebenfalls als eigenes Objekt verwaltet, allerdings mit deutlich weniger Angaben:
 
-## Tabelle mit Eintrittspreisen
-Bei Veranstaltungen reicht eine einfache Angabe oft nicht aus. Sobald ein Eintritt erhoben wird, gibt es oft einen ermäßigten Tarif. In diesen Fällen wird zu einer Veranstaltung (auch einer Vorlage oder Serie) eine Tabelle mit Eintrittspreisen hinterlegt, wo jede Situation mit einem festen Betrag hinterlegt wird, z.B. normaler Eintritt, ermäßigter Eintritt, erhöhter Eintritt für Förderer, Vorverkaufspreis.
+* Name, Biografie, Profilbild
+* Webseite, Kontakt-E-Mail
+* Mastodon, Instagram, Facebook
 
-Auch, wenn eine Veranstaltung aus mehreren Teilen besteht, kann hier unterschieden werden, wie der Preis bei Nutzung verschiedener Blöcke (Nur Ball, Ball + 1 Workshop, Ball + 2 Workshops) aussieht.
+---
 
-## Zeitplan
-Die meisten Veranstaltungen bestehen nur aus einer Veranstaltung mit definiertem Anfang und Ende. Bei vielen Veranstaltungen wird vor dem Ball ein Tanzkurs angeboten. Dies kann über einen einfachen Zeitplan abgebildet werden, wo zunächst der Tanzkurs zeitlich eingeordnet wird. Auch eine anschließende Session kann abgebildet werden, zum Beispiel:
+## Zusatzobjekte
 
-15:00-16:00 Tanzkurs
+### Nutzer
 
-16:00-18:00 Ball
+Für die Verwaltung der oben genannten Objekte gibt es Nutzerkonten mit unterschiedlichen Rollen (Administrator, Publisher, Benutzer) und daraus abgeleiteten Rechten – siehe dazu die [Startseite](Home) im Abschnitt „Rollenübersicht".
 
-18:00-20:00 Session
+### Eintrittspreise
 
-Der Zeitplan kann aber noch deutlich mehr umfassen, wozu ein eigenes Bearbeitungsfenster existiert. Bei mehrtägigen Veranstaltung kann ein Plan für jeden Tag eingetragen werden und zu jedem Eintrag Musiker oder Anleiter zugewiesen werden, sowie eine Beschreibung. Ein Workshop-Wochenende mit mehreren Kursen kann hier detailiert beschrieben werden.
+Eine einzelne Preisangabe reicht oft nicht: Sobald Eintritt erhoben wird, gibt es meist auch einen ermäßigten Tarif. In diesen Fällen wird der Veranstaltung (oder einer Vorlage bzw. Serie) eine Tabelle hinterlegt, in der jede Preisstufe mit einem festen Betrag eingetragen wird, z. B. normaler Eintritt, ermäßigter Eintritt, erhöhter Beitrag für Förderer oder Vorverkaufspreis.
 
-Zudem können mehrere Räume und/oder Gebäude verwendet werden, um auch parallel stattfindende Kurse oder Bälle abbilden zu können.
+Besteht eine Veranstaltung aus mehreren Teilen, lässt sich hier auch nach genutztem Umfang unterscheiden, z. B. „nur Ball", „Ball + 1 Workshop", „Ball + 2 Workshops".
 
-## ical-Quellen
-Ziel der Plattform ist es, den Veranstaltern möglichst viel Arbeit bei der Veröffentlichung der Veranstaltung abzunehmen. Wenn die Veranstaltung schon auf der eigenen Webseite veröffentlich wird, kann diese Veranstaltung unter bestimmten Umständen automatisch eingelesen werden. Der Standard hierzu nennt sich iCal, wobei auch JSON als Format verwendet wird.
+### Zeitplan
 
-Werden die Termine auf der eigenen Seite über ein Event-Managin Plugin erstellt, wird in der Regel diese über ein iCal-Link zur Verfügung gestellt. Dieser Link beinhaltet alle zukünftigen Termine in einer maschinenlesbaren Form, die hier eingelesen werden.
+Die meisten Veranstaltungen haben nur einen definierten Anfang und ein definiertes Ende. Findet vor dem Ball aber z. B. ein Tanzkurs statt, kann das über einen einfachen Zeitplan mit mehreren Abschnitten abgebildet werden:
 
-* URL des Feeds
-* Typ (iCal, JSON, RSS)
-* Tags, die jedem Element zugefügt werden
-* Organisation, die allen importierten Veranstaltungen zugewiesen werden
-* TanzStil als Vorgabe
-* Vorlage, die verwendet wird, um leere Elemente zu füllen (z.B. Eintrittspreise)
+```
+15:00–16:00  Tanzkurs
+16:00–18:00  Ball
+18:00–20:00  Session
+```
 
-Einem Feed sind einige Aktionen zugeordnet:
-* Testen der Einstellungen mit Einladen der Veranstaltungen und Kontrolle, ob alle Elemente verarbeitet werden können
-* Abrufen / Importieren der Veranstaltungen
+Der Zeitplan kann deutlich mehr abbilden als dieses einfache Beispiel – dafür gibt es ein eigenes Bearbeitungsfenster. Bei mehrtägigen Veranstaltungen lässt sich für jeden Tag ein eigener Plan anlegen, und zu jedem Eintrag können Musiker, Anleiter, Raum und eine Beschreibung zugewiesen werden. So lässt sich z. B. ein Workshop-Wochenende mit mehreren parallelen Kursen in verschiedenen Räumen und Gebäuden detailliert darstellen.
 
-Beim Importieren besteht die Möglichkeit, die Orte in der Datei einzelnen Orten in der Datenbank zuzuordnen, falls dies nicht automatisch erfolgt.
+### iCal-/JSON-Quellen (Feeds)
 
-## Vorlagen
-Vorlagen haben einen reduzierten Umfang von Veranstaltungen. Sie erleichtern das Anlagen von Veranstaltungen, indem häufig genutzte Informationen schon vorab definiert werden können und nur noch Abweichungen eingetragen werden, wie Datum/Uhrzeit und Beschreibung.
+Ziel der Plattform ist es, Veranstaltern möglichst viel Arbeit bei der Veröffentlichung abzunehmen. Wird eine Veranstaltung bereits auf einer eigenen Webseite gepflegt, kann sie unter bestimmten Umständen automatisch eingelesen werden. Der gängige Standard dafür heißt **iCal**; alternativ wird auch **JSON** unterstützt.
 
-## Serien
-Terminserien gehen über Vorlagen hinaus. Die Veranstaltungen sind zunächst vollkommen eigenständig. In der Terminserie werden allgemeine Daten hinterlegt, wie Ort und Uhrzeit. Dann kann bei einer Serie ein neuer Termin leicht zugefügt werden, zu dem nur noch ein Datum eingefügt werden muss.
+Nutzt eine Webseite ein Event-Management-Plugin, stellt dieses in der Regel einen iCal-Link mit allen zukünftigen Terminen in maschinenlesbarer Form bereit – dieser Link wird hier eingetragen und regelmäßig abgerufen.
 
-Serien haben eine Eigenschaft, dass in der Serienverwaltung die Beschreibung der einzelnen Termine leicht verwaltet werden können. Somit lässt sich hier schnell planen, welches Thema an einem einzelnen Lernabend vermittelt werden soll. Zudem gibt es die Möglichkeit einen Link zu erstellen, mit dem z.B. eine Gruppe anonym die Beschreibungen der einzelnen Veranstaltungen anpassen können. In einer Gruppe kann somit jeder einzelne sich einen Termin aussuchen und inhaltlich gestalten.
+Je Feed werden hinterlegt:
+* URL des Feeds und Typ (iCal, JSON, RSS)
+* Tags, die automatisch jeder importierten Veranstaltung zugewiesen werden
+* Organisation, der alle importierten Veranstaltungen zugeordnet werden
+* Tanzstil-Vorgabe
+* Vorlage, die verwendet wird, um Felder zu füllen, die der Feed selbst nicht liefert (z. B. Eintrittspreise)
+
+Zu einem Feed gehören zwei Aktionen: **Testen** lädt die Veranstaltungen probeweise und zeigt, ob alle Einträge verarbeitet werden können, **Abrufen/Importieren** übernimmt sie tatsächlich in die Datenbank. Beim Import können Orte aus der Feed-Datei einzelnen Orten in der Datenbank zugeordnet werden, falls das nicht automatisch gelingt – siehe dazu auch [Veranstaltungsimport](Veranstaltungsimport).
+
+### Vorlagen
+
+Vorlagen enthalten einen reduzierten Umfang an Veranstaltungsdaten. Sie erleichtern das Anlegen neuer Veranstaltungen, indem häufig wiederkehrende Angaben (z. B. Ort, Eintrittspreise, Beschreibungstext) schon vorab definiert sind und beim Anlegen nur noch die Abweichungen – meist Datum/Uhrzeit und ein kurzer Beschreibungstext – eingetragen werden müssen. Vorlagen werden sowohl beim manuellen Anlegen einer Veranstaltung als auch beim automatischen Import über [iCal-/JSON-Quellen](#ical-json-quellen-feeds) verwendet.
+
+### Serien
+
+Terminserien gehen über Vorlagen hinaus. Die einzelnen Veranstaltungen einer Serie bleiben vollkommen eigenständige Datensätze; in der Serie selbst werden lediglich gemeinsame Vorgaben wie Ort und Uhrzeit hinterlegt. Aus einer Serie heraus lässt sich ein neuer Termin mit wenigen Klicks anlegen, wozu meist nur noch ein Datum eingetragen werden muss.
+
+Über die Serienverwaltung lassen sich die Beschreibungen der einzelnen Termine besonders schnell pflegen – praktisch, um z. B. das Thema jedes einzelnen Lernabends einer Kursreihe zu planen. Zusätzlich kann ein anonymer Bearbeitungslink erzeugt werden, mit dem z. B. eine Gruppe gemeinsam die Beschreibungen einzelner Termine pflegen kann: Jedes Mitglied sucht sich einen Termin aus und gestaltet ihn inhaltlich, ohne dass dafür ein eigenes Benutzerkonto nötig ist.
