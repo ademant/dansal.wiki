@@ -55,7 +55,7 @@ Sowohl ein Veranstaltungsvorschlag als auch eine Registrierung werden erst weite
 
 ## CAPTCHA (optional, standardmäßig aus)
 
-Zusätzlich lässt sich ein CAPTCHA (Cloudflare Turnstile) aktivieren – aktuell nur für den Veranstaltungsvorschlag vorgesehen, nicht für die Registrierung. Es ist **bewusst standardmäßig deaktiviert**: In der Praxis führte ein aktiviertes CAPTCHA zu falsch-positiven Blockaden legitimer Besucher, während die übrigen, oben beschriebenen Schichten (insbesondere Honeypot und Pflicht-Verifizierung) den Spam bereits wirksam eindämmen. CAPTCHA bleibt als Option für Betreiber erhalten, die zusätzlich zu den Standardschichten eine weitere, für Menschen sichtbare Hürde wünschen, wird aber nicht generell empfohlen.
+Zusätzlich lässt sich ein CAPTCHA aktivieren – aktuell nur für den Veranstaltungsvorschlag vorgesehen, nicht für die Registrierung. Es ist **bewusst standardmäßig deaktiviert**: In der Praxis führte ein aktiviertes CAPTCHA zu falsch-positiven Blockaden legitimer Besucher, während die übrigen, oben beschriebenen Schichten (insbesondere Honeypot und Pflicht-Verifizierung) den Spam bereits wirksam eindämmen. CAPTCHA bleibt als Option für Betreiber erhalten, die zusätzlich zu den Standardschichten eine weitere, für Menschen sichtbare Hürde wünschen, wird aber nicht generell empfohlen.
 
 ## Admin-Freigabe (nur Registrierung)
 
