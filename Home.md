@@ -21,6 +21,14 @@
 - **Vernetzt übers Fediverse**: Veranstaltungen und Organisationen lassen sich über ActivityPub abonnieren (z. B. mit Mastodon) – Updates erreichen dich dort, wo du ohnehin schon bist
 - **Mobil optimiert**: Wischgesten, Touch-Bedienung und automatischer Dunkelmodus, ohne Kompromisse gegenüber der Desktop-Ansicht
 
+## Warum dansal? – Vorteile für Organisatoren
+
+- **Größere Reichweite**: Zentrale Anlaufstelle für Veranstaltungen einer größeren Region
+- **Geringer Aufwand**: Veranstaltungen auf eigener Webseite werden einfach kopiert
+- **Datenhoheit**: Änderungen an der eigenen Seite werden übernommen, ohne das mehrere Plattformen aktuell gehalten werden müssen.
+- **Speziell für Tanzveranstaltungen**: Veranstaltungen und Orte lassen sich speziell für Tanzveranstaltungen charakterisieren.
+
+
 ## Rollenübersicht
 
 | Rolle | Berechtigungen |
