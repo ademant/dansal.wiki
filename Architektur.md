@@ -11,7 +11,7 @@ Während [Administration](Administration) beschreibt, *wie* eine Instanz aufgese
 | **dansal-webmin** | Admin-Weboberfläche | keine eigene Datenbank |
 | **dansal-doc** | Instanz-Dokumentation (dieses Wiki-Pendant) | zustandslos, liest nur `wiki/*.md` |
 
-Nur **dansal** hält die eigentlichen Nutzdaten (Veranstaltungen, Orte, Organisationen, Musiker, Anleiter, Nutzerkonten – siehe [Datenstruktur](Datenstruktur)). Die drei anderen Dienste sind alle Clients davon: **dansal-web** liest über die REST-API und rendert daraus HTML bzw. ActivityPub-Antworten, **dansal-webmin** ist eine reine Verwaltungsoberfläche für dieselben Daten, **dansal-doc** hat mit den eigentlichen Veranstaltungsdaten gar nichts zu tun.
+Nur **dansal** hält die eigentlichen Nutzdaten (Veranstaltungen, Orte, Organisationen, Musiker, Anleiter, Nutzerkonten – siehe [Datenstruktur](Datenstruktur)). Die drei anderen Dienste sind alle Clients davon: **dansal-web** liest über die REST-API und rendert daraus HTML bzw. ActivityPub-Antworten, **dansal-webmin** ist eine reine Verwaltungsoberfläche für den Dienst, **dansal-doc** hat mit den eigentlichen Veranstaltungsdaten gar nichts zu tun.
 
 ![](dansal_overview_architektur.jpg)
 
