@@ -111,16 +111,13 @@ Erst wenn ein Administrator die Veranstaltung tatsächlich veröffentlicht, wird
 
 ## Anonymer Feed-Vorschlag
 
-Während der anonyme Vorschlag oben eine **einzelne** Veranstaltung betrifft, lässt sich über die Feed-Vorschlagsseite auch ein **ganzer neuer Feed** vorschlagen – z. B. wenn jemand auf einen Verein mit eigener, bislang noch nicht angebundener Terminverwaltung aufmerksam wird.
+Während der anonyme Vorschlag oben eine **einzelne** Veranstaltung betrifft, lässt sich auf demselben Weg – ganz ohne Benutzerkonto – auch ein **ganzer neuer Feed** vorschlagen. Der Vorschlag landet in einer eigenen Warteschlange (`pending_fetch_suggestions`, siehe [Datenstruktur](Datenstruktur)), analog zu `pending_registrations` bei der Kontoregistrierung.
 
-**So funktioniert's:**
-1. E-Mail-Adresse angeben und entweder eine **bestehende Organisation** auswählen oder eine **neue Organisation** vorschlagen (die dann erst bei Genehmigung tatsächlich angelegt wird – siehe [Konto](Konto#registrierung-vs-einladung) für dasselbe Prinzip bei der Kontoregistrierung)
-2. Feed-URL angeben; eine Vorschau lädt die enthaltenen Veranstaltungen probeweise und zeigt, ob sich der Feed verarbeiten lässt (mindestens eine Veranstaltung ist Voraussetzung)
-3. Die in der Vorschau enthaltenen Ortsangaben werden – noch vor dem Absenden – einzeln entweder einem bereits bestehenden Ort zugeordnet oder mit den nötigen Angaben (Adresse, Ort) für einen neuen Ort ergänzt
-4. Vorschlag absenden – wie beim einzelnen Vorschlag gilt: die Angabe landet sofort in der Prüf-Warteschlange, die E-Mail-Adresse dient nur als Unterschrift/Kontaktweg, kein Bestätigungslink nötig, bevor Administratoren sie sehen
-5. Ein Administrator **oder ein bereits aktives Mitglied der ausgewählten Organisation** prüft den Vorschlag und genehmigt oder lehnt ihn ab (bei einer neu vorgeschlagenen Organisation kann nur ein Administrator genehmigen, da es noch keine Mitglieder gibt)
-6. Bei Genehmigung wird die Quelle wie eine normal angelegte Feed-Quelle behandelt: die Organisation (bzw. der Ort) wird bei Bedarf angelegt, und es erfolgt sofort ein erster echter Abruf der Veranstaltungen
+**Mechanik:**
+* Die angegebene Feed-URL wird beim Vorschlagen selbst schon einmal testweise abgerufen und geparst – über denselben SSRF-geschützten Abrufpfad wie der reguläre Feed-Import (siehe [Architektur](Architektur)). Ohne mindestens eine erkannte Veranstaltung wird der Vorschlag abgelehnt.
+* Ortsangaben aus dem Feed werden bereits beim Vorschlagen einzeln einem bestehenden Ort zugeordnet oder mit den Angaben für einen neuen Ort versehen – diese Zuordnung wird zusammen mit dem Vorschlag gespeichert, nicht erst bei der Genehmigung entschieden.
+* Wie beim Veranstaltungsvorschlag ist keine E-Mail-Bestätigung Voraussetzung dafür, dass der Vorschlag die Prüfenden erreicht (siehe [Spamschutz](Spamschutz#pflicht-verifizierung)).
+* **Freigabeberechtigung**: Bei einer bestehenden Zielorganisation kann jedes ihrer aktiven Mitglieder genehmigen oder ablehnen, nicht nur ein Administrator. Wird stattdessen eine neue Organisation vorgeschlagen, kann ausschließlich ein Administrator genehmigen, da noch keine Mitgliedschaft existiert, gegen die geprüft werden könnte – derselbe admin-only-Split wie bei `new_org`-Registrierungen.
+* Bei Genehmigung wird die Organisation (falls neu) samt der zuvor zugeordneten Orte angelegt, die Quelle als reguläre `fetch_sources`-Zeile gespeichert und sofort ein erster echter Abruf ausgelöst – technisch identisch zu einer manuell über `/admin/fetchurls/new` angelegten Quelle.
 
-Sowohl auf der Bestätigungsseite als auch per E-Mail wird direkt ein Link angeboten, um ein Konto einzurichten und die Organisation bzw. den Feed künftig selbst zu verwalten (siehe [Konto](Konto)) – unabhängig davon, ob eine bestehende oder eine neue Organisation gewählt wurde.
-
-Wie beim einzelnen Veranstaltungsvorschlag ist auch dieses Formular mehrschichtig gegen automatisierten Missbrauch abgesichert (siehe [Spamschutz](Spamschutz)).
+**Bekannter Zielkonflikt**: Sowohl auf der Bestätigungsseite als auch per E-Mail wird ein Link zur Kontoeinrichtung angeboten (derselbe [Registrierungsweg](Konto#registrierung-vs-einladung) wie sonst auch), damit die vorschlagende Person die Organisation bzw. den Feed künftig selbst verwaltet – bewusst auch bei einer *neuen* Organisation. Werden Kontoregistrierung und Feed-Vorschlag unabhängig voneinander genehmigt, können dabei zwei separate, gleichnamige Organisationen entstehen. Dieses Risiko wurde bewusst in Kauf genommen, statt den einfacheren Sofort-Registrierungsweg zugunsten eines komplexeren, verzögerten Freischaltmechanismus zu verhindern.
