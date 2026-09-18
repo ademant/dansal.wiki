@@ -3,7 +3,8 @@ Veranstaltungen können über verschiedene Pfade in die Datenbank gelangen:
 * einmalig über einen iCal-Link für eine einzelne Veranstaltung
 * direkter Push über die REST-API, z. B. durch ein WordPress-Plugin
 * manuelle Eingabe durch einen angemeldeten Nutzer
-* anonymer Vorschlag ohne Benutzerkonto
+* anonymer Vorschlag einer einzelnen Veranstaltung ohne Benutzerkonto
+* anonymer Vorschlag eines ganzen neuen Feeds ohne Benutzerkonto
 
 Die ersten beiden Methoden sind für Veranstalter gedacht, die bereits eine eigene Website mit Terminverwaltung pflegen. Über iCal/JSON werden diese Termine hierher kopiert und stehen damit einem größeren Publikum zur Verfügung. Wird die Veranstaltung auf der ursprünglichen Website aktualisiert, wird die Änderung beim nächsten Import automatisch übernommen.
 
@@ -104,6 +105,22 @@ Diese Wege lassen sich auch kombinieren, da eine Vorlage selbst wiederum einer O
 
 Über die Vorschlagsseite wird der Besucher in einem sechsteiligen Formular durch die wichtigsten Angaben zu einer Veranstaltung geführt (Titel/Art, Datum/Eintritt, Ort/Raum, Details, Zeitplan, Kontakt). Da dieses Formular ganz ohne Konto erreichbar ist, ist es mehrschichtig gegen automatisierten Missbrauch abgesichert – siehe [Spamschutz](Spamschutz).
 
-Der Vorschlag wird erst an die Administratoren weitergeleitet, wenn der anonyme Besucher mindestens eine funktionierende E-Mail-Adresse hinterlegt und verifiziert hat. Per E-Mail erhält er dazu zwei Links: einen zur Verifizierung und einen für spätere Änderungen.
+Der Vorschlag ist unmittelbar nach dem Absenden für die Administratoren sichtbar und wird sofort benachrichtigt – eine Bestätigung per Klick ist dafür keine Voraussetzung mehr. Ist auf der Instanz E-Mail-Versand eingerichtet, ist eine funktionierende Adresse trotzdem Pflicht: Der Absender erhält darüber einen Link, mit dem sich der Vorschlag jederzeit selbst einsehen oder ändern lässt; dieser Link bleibt bis zur Veranstaltung gültig.
 
-Nach der Verifizierung wird die E-Mail-Adresse selbst sofort gelöscht, da sie nicht mehr benötigt wird. Der zweite Link zur anonymen Änderung bleibt bis zur Veranstaltung gültig – darüber kann der ursprüngliche Absender später noch Anpassungen vornehmen. Einzelne Änderungen müssen dabei jeweils erneut von einem Administrator freigegeben werden, damit darüber keine ungeprüften Spam-Links in Beschreibungstexten landen können.
+Erst wenn ein Administrator die Veranstaltung tatsächlich veröffentlicht, wird die hinterlegte E-Mail-Adresse sofort gelöscht – sie hat ihren Zweck (Rate-Limiting und Versand des Bearbeitungslinks) dann erfüllt. Änderungen über den Bearbeitungslink müssen dabei jeweils erneut von einem Administrator freigegeben werden, damit darüber keine ungeprüften Spam-Links in Beschreibungstexten landen können.
+
+## Anonymer Feed-Vorschlag
+
+Während der anonyme Vorschlag oben eine **einzelne** Veranstaltung betrifft, lässt sich über die Feed-Vorschlagsseite auch ein **ganzer neuer Feed** vorschlagen – z. B. wenn jemand auf einen Verein mit eigener, bislang noch nicht angebundener Terminverwaltung aufmerksam wird.
+
+**So funktioniert's:**
+1. E-Mail-Adresse angeben und entweder eine **bestehende Organisation** auswählen oder eine **neue Organisation** vorschlagen (die dann erst bei Genehmigung tatsächlich angelegt wird – siehe [Konto](Konto#registrierung-vs-einladung) für dasselbe Prinzip bei der Kontoregistrierung)
+2. Feed-URL angeben; eine Vorschau lädt die enthaltenen Veranstaltungen probeweise und zeigt, ob sich der Feed verarbeiten lässt (mindestens eine Veranstaltung ist Voraussetzung)
+3. Die in der Vorschau enthaltenen Ortsangaben werden – noch vor dem Absenden – einzeln entweder einem bereits bestehenden Ort zugeordnet oder mit den nötigen Angaben (Adresse, Ort) für einen neuen Ort ergänzt
+4. Vorschlag absenden – wie beim einzelnen Vorschlag gilt: die Angabe landet sofort in der Prüf-Warteschlange, die E-Mail-Adresse dient nur als Unterschrift/Kontaktweg, kein Bestätigungslink nötig, bevor Administratoren sie sehen
+5. Ein Administrator **oder ein bereits aktives Mitglied der ausgewählten Organisation** prüft den Vorschlag und genehmigt oder lehnt ihn ab (bei einer neu vorgeschlagenen Organisation kann nur ein Administrator genehmigen, da es noch keine Mitglieder gibt)
+6. Bei Genehmigung wird die Quelle wie eine normal angelegte Feed-Quelle behandelt: die Organisation (bzw. der Ort) wird bei Bedarf angelegt, und es erfolgt sofort ein erster echter Abruf der Veranstaltungen
+
+Sowohl auf der Bestätigungsseite als auch per E-Mail wird direkt ein Link angeboten, um ein Konto einzurichten und die Organisation bzw. den Feed künftig selbst zu verwalten (siehe [Konto](Konto)) – unabhängig davon, ob eine bestehende oder eine neue Organisation gewählt wurde.
+
+Wie beim einzelnen Veranstaltungsvorschlag ist auch dieses Formular mehrschichtig gegen automatisierten Missbrauch abgesichert (siehe [Spamschutz](Spamschutz)).
