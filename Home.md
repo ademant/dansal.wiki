@@ -1,5 +1,7 @@
 # dansal – Veranstaltungsplattform für Tanzgemeinschaften
 
+![](dansal_overview_home.svg)
+
 **dansal** ist eine Open-Source-Kalender- und Veranstaltungsplattform für Tanzgemeinschaften – von Bal-folk und Fest-noz über Tango bis hin zu Salsa-Festivals und Workshops. Für Bal-folk entwickelt können aber auch andere Tanzrichtungen verwaltet werden, vor allem, wenn ein Verein nicht nur Bal-folk-Veranstaltungen anbietet.
 
 ## Was kann dansal?
