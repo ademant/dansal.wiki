@@ -55,6 +55,7 @@ Ausnahmen:
 |---|---|
 | [Datenstruktur](Datenstruktur) | Wie Veranstaltungen, Orte, Organisationen, Musiker und Anleiter zusammenhängen |
 | [Veranstaltungsimport](Veranstaltungsimport) | Wie Veranstaltungen per Feed, iCal-Link, manuell oder anonym in dansal gelangen |
+| [Importformate](Importformate) | Welche Feed-Formate (iCal, RSS, JSON) dansal liest und wie deren Felder zugeordnet werden |
 | [Veranstaltungsexport](Veranstaltungsexport) | iCal-/RSS-/JSON-Abos, Fediverse-Anbindung und Einbettung per iFrame |
 | [Konto](Konto) | Anmeldemethoden im Vergleich sowie der Unterschied zwischen Registrierung und Einladung |
 | [Spamschutz](Spamschutz) | Die mehrschichtige Absicherung von Veranstaltungsvorschlag und Registrierung gegen Bots |

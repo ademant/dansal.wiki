@@ -18,7 +18,7 @@ Der umgekehrte Weg – wie Veranstaltungen aus dansal wieder heraus- und in ande
 
 ## iCal-/JSON-Feed für regelmäßige Importe
 
-Intern als **Feed** bezeichnet, wird jeder Link verwaltet, über den regelmäßig neue Veranstaltungen veröffentlicht werden. Neben iCal wird auch JSON oder RSS als Format unterstützt – die Verarbeitung ist weitgehend identisch, lediglich für die Zuordnung der einzelnen Felder kommen je nach Format leicht angepasste Routinen zum Einsatz (siehe [Datenstruktur](Datenstruktur#ical-json-quellen-feeds) für die Felder eines Feeds).
+Intern als **Feed** bezeichnet, wird jeder Link verwaltet, über den regelmäßig neue Veranstaltungen veröffentlicht werden. Unterstützt werden iCal, RSS/Atom und JSON; die Verarbeitung ist weitgehend identisch, lediglich für die Zuordnung der einzelnen Felder kommen je nach Format leicht angepasste Routinen zum Einsatz. Welche Formate es im Einzelnen sind, wie ihre Felder zugeordnet werden und wo die Grenzen liegen, steht auf [Importformate](Importformate); die Felder eines Feeds in der Datenbank sind unter [Datenstruktur](Datenstruktur#ical-json-quellen-feeds) beschrieben.
 
 Der Link führt zum Download einer Text-Datei, in der die Veranstaltungen maschinenlesbar beschrieben sind. Ein Import läuft dann so ab:
 
