@@ -60,6 +60,7 @@ Ausnahmen:
 | [Konto](Konto) | Anmeldemethoden im Vergleich sowie der Unterschied zwischen Registrierung und Einladung |
 | [Spamschutz](Spamschutz) | Die mehrschichtige Absicherung von Veranstaltungsvorschlag und Registrierung gegen Bots |
 | [Administration](Administration) | Eine eigene Instanz mit systemd, nginx und lokalem Mailserver betreiben |
+| [Datenschutzvorfall](Datenschutzvorfall) | Reaktionsplan bei einer Datenschutzverletzung (DSGVO Art. 33/34) |
 | [Architektur](Architektur) | Die vier Dienste, nginx, die beiden SQLite-Datenbanken und das Bilderverzeichnis im Überblick |
 
 ## Mehr erfahren
