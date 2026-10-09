@@ -12,7 +12,6 @@ Drei öffentlich erreichbare Formulare stehen ganz ohne Benutzerkonto offen: der
 | [Rate-Limits](#rate-limits) | wiederholte Versuche in kurzer Zeit | nein, außer bei echtem Mehrfachversuch |
 | [E-Mail-Versandbremse](#e-mail-versandbremse) | massenhaftes Auslösen von Verifizierungs-E-Mails | nein |
 | [Pflicht-Verifizierung](#pflicht-verifizierung) | vollautomatische Bots ohne Zugriff auf ein echtes Postfach | ja, ein Klick |
-| [CAPTCHA](#captcha-optional-standardmäßig-aus) | fortgeschrittene Bots | ja, wenn aktiviert |
 | [Admin-Freigabe](#admin-freigabe) | alles, was die automatischen Schichten durchdringt | nein, für die antragstellende Person |
 
 ## Honeypot-Feld
@@ -58,10 +57,6 @@ Die drei Formulare unterscheiden sich darin, **wann genau** die Verifizierung gr
 * **Registrierung** verlangt dagegen weiterhin eine echte Bestätigung, bevor überhaupt etwas für einen Administrator sichtbar wird: Erst nach Klick auf den zugesandten Link (E-Mail oder Telegram) **und** nach Auswahl einer Anmeldemethode (Passwort oder Passkey) wird ein Administrator benachrichtigt. Das ist die wirksamste Hürde gegen vollautomatisierte Bots: Sie benötigt Zugriff auf ein tatsächlich existierendes, erreichbares Postfach oder einen echten Telegram-Account – etwas, das sich nicht rein serverseitig fälschen lässt.
 
 Bei allen drei Formularen muss die Adresse selbst keine „echte", im Alltag genutzte Adresse sein; Wegwerf-Adressen sind ausdrücklich erlaubt.
-
-## CAPTCHA (optional, standardmäßig aus)
-
-Zusätzlich lässt sich ein CAPTCHA aktivieren – aktuell nur für den Veranstaltungsvorschlag vorgesehen, nicht für die Registrierung. Es ist **bewusst standardmäßig deaktiviert**: In der Praxis führte ein aktiviertes CAPTCHA zu falsch-positiven Blockaden legitimer Besucher, während die übrigen, oben beschriebenen Schichten (insbesondere Honeypot und Pflicht-Verifizierung) den Spam bereits wirksam eindämmen. CAPTCHA bleibt als Option für Betreiber erhalten, die zusätzlich zu den Standardschichten eine weitere, für Menschen sichtbare Hürde wünschen, wird aber nicht generell empfohlen.
 
 ## Admin-Freigabe
 
