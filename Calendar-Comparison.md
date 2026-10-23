@@ -21,12 +21,12 @@ This comparison looks at calendar/event tools beyond ActivityPub services. It's 
 | **Permissions** | Role-based (admin/publisher/user) + org membership | Per access link + per sub-calendar matrix | Google account permissions (very coarse for public) | Publisher permissions vary |
 | **Sub-calendars / categories** | Tags, dances, organisations, series, locations/rooms | "Unterkalender" | Multiple calendars | Categories/tags |
 | **Import** | iCal, RSS, JSON, folkdance-json, gancio-json, jCal, JSON-LD, Kufer | iCal URL or .ics upload | iCal URL import (subscribe) | Unclear / limited |
-| **Export** | iCal/RSS/JSON, per-event .ics, timetable CSV/JSON | iCal feed per sub-calendar, .ics download, Excel (Premium), PDF/print | iCal export/subscribe | Varies |
+| **Export** | iCal/RSS/JSON with `?days=` and `?count=` windows, per-event .ics and webcal subscriptions, admin CSV export of events, timetable CSV/JSON | iCal feed per sub-calendar, .ics download, Excel (Premium), PDF/print | iCal export/subscribe | Varies |
 | **Recurrence** | RRULE with expansion, event series | Series/recurring events | Strong recurring events | Varies by event |
 | **Booking / RSVP** | Event RSVP with capacity, approval, QR check-in | Slot-based booking (products), RSVP/Anmeldungen | Google Calendar appointment slots (limited), no built-in public RSVP for arbitrary events | Often has RSVP/ticketing links or integrations |
 | **Notifications / reminders** | Email/Telegram/Matrix for account users | Email + SMS reminders, change notifications, agenda digest, unsubscribe | Email/app notifications, reminders | Varies |
 | **Calendar views** | Map, week grid, list grouped by day, mini-calendar, city pages, festival index | Tag/week/month/year/list/planer views, drag & drop | Day/week/month/year/agenda views | List/grid/directory views |
-| **Mobile / apps** | Responsive web, iCal feeds for native calendars | Responsive web + native Android/iOS/macOS apps | Excellent native apps (Android/iOS) | Mobile web/app varies |
+| **Mobile / apps** | Responsive web, installable PWA with an offline watchlist, iCal feeds for native calendars | Responsive web + native Android/iOS/macOS apps | Excellent native apps (Android/iOS) | Mobile web/app varies |
 | **Embeds** | Rich embed widgets (/embed/*) with filtering | Website embedding via embed code | Very limited embeds | Limited |
 | **API / webhooks** | REST API, API keys, publisher webhooks with HMAC | API (Premium) | Google Calendar API (extensive but locked into Google ecosystem) | Unclear / not a major selling point |
 | **Federation** | ActivityPub (org/tag actors), OpenActive | None | None | None |

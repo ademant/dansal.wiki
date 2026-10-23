@@ -25,8 +25,8 @@ Jedes öffentliche Formular (Veranstaltungsvorschlag, Registrierung, Pinnwand, K
 Beim Laden des Formulars wird ein einmaliger, serverseitig gespeicherter Token ausgegeben und als verstecktes Feld eingebettet. Beim Absenden wird geprüft:
 
 * **Existiert der Token überhaupt** und wurde er nicht schon einmal verwendet? (jeder Token ist nur einmal gültig)
-* **Ist seit dem Laden des Formulars eine Mindestzeit vergangen** (standardmäßig 3 Sekunden)? Ein Skript, das ein Formular ohne jede Verzögerung absendet, fällt hier auf – ein Mensch braucht allein zum Ausfüllen der Felder länger
-* **Ist der Token nicht zu alt** (standardmäßig 5 Minuten)? Verhindert, dass ein einmal abgegriffener Token beliebig lange später wiederverwendet wird
+* **Ist seit dem Laden des Formulars eine Mindestzeit vergangen** (standardmäßig 1 Sekunde)? Ein Skript, das ein Formular ohne jede Verzögerung absendet, fällt hier auf – ein Mensch braucht allein zum Ausfüllen der Felder länger
+* **Ist der Token nicht zu alt** (standardmäßig 30 Minuten)? Verhindert, dass ein einmal abgegriffener Token beliebig lange später wiederverwendet wird
 
 Die Anzahl gleichzeitig ausstehender Tokens ist serverseitig gedeckelt (Standard 500), damit ein Bot nicht durch bloßes massenhaftes Laden der Formularseite den Arbeitsspeicher des Servers füllen kann.
 
@@ -38,8 +38,10 @@ Pro Kombination aus IP-Adresse und Browser-Kennung (User-Agent) ist immer nur **
 
 Zusätzlich zu der oben genannten Ein-Vorgang-Regel gibt es klassische Zeitfenster-Limits pro IP-Adresse, unabhängig für unterschiedliche Formulartypen:
 
-* **Registrierung, Magic-Link-Anmeldung, Verifizierung**: standardmäßig 10 Anfragen pro 10 Minuten
-* **Veranstaltungsvorschlag, Pinnwand & Co.**: standardmäßig 10 Anfragen pro 10 Minuten
+* **Registrierung**: standardmäßig 3 Anfragen pro 10 Minuten
+* **Magic-Link-Anmeldung und Verifizierung**: standardmäßig 10 Anfragen pro 10 Minuten
+* **Veranstaltungsvorschlag**: standardmäßig 3 Einreichungen pro 10 Minuten (Vorschau: 5 pro 10 Minuten)
+* **Pinnwand & Co.**: standardmäßig 10 Anfragen pro 10 Minuten
 * **Ausprobieren eines iCal-Links** im Vorschlagsformular (Vorausfüllen aus einem Feed): eigenes, engeres Limit, da hier zusätzlich eine externe URL abgerufen wird
 * **Feed-Vorschlag**: eigene, noch engere Limits (standardmäßig 5 Vorschau-Abrufe bzw. 3 tatsächliche Einreichungen pro 10 Minuten), da auch hier bei jedem Versuch eine externe URL abgerufen wird
 

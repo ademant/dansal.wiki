@@ -98,6 +98,8 @@ Einer Organisation können mehrere Nutzer zugewiesen werden, die dann Veranstalt
 
 Musiker sind ein eigenständiges Objekt, das einer Veranstaltung zugewiesen werden kann. Die Plattform speichert zwar eigene Angaben, setzt aber vor allem auf Verlinkung zu externen Datenbanken, da Informationen dort aktueller gehalten werden als hier von Hand:
 
+Fehlen Musiker, heißt das nicht automatisch, dass keine Live-Musik gespielt wird. Ein Veranstalter kann eine Veranstaltung ausdrücklich als **keine Live-Musik** kennzeichnen (Aufnahme, DJ oder Übungsabend); dann sind keine Musiker angegeben, und die Veranstaltung zeigt stattdessen „Aufnahme-Musik“. Ohne Musiker und ohne diese Kennzeichnung bleibt die Musik ungeklärt. Beides schließt sich aus: eine Veranstaltung mit gelisteten Musikern kann nicht zugleich als keine Live-Musik gelten.
+
 * Name, Kurzname, Herkunftsland, Gründungsjahr
 * Beschreibung, Genre, Biografie, Mitglieder, veröffentlichte Alben
 * Foto und Profilbild

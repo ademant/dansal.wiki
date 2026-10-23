@@ -9,7 +9,7 @@ dansal unterstützt **mehrere unabhängige Instanzen auf einem Server** (z. B. `
 * **Linux mit systemd** (Debian/Ubuntu werden am besten unterstützt, u. a. über ein fertiges `.deb`-Paket)
 * **nginx** als Reverse-Proxy für TLS-Terminierung
 * **Postfix** (oder ein anderer lokaler MTA mit `sendmail`-kompatiblem Kommando) für den Versand von Verifizierungs-E-Mails – alternativ ein externer SMTP-Server
-* **Go 1.26+**, nur wenn aus dem Quellcode gebaut wird (fertige `.deb`-Pakete benötigen kein Go)
+* **Go 1.27+**, nur wenn aus dem Quellcode gebaut wird (fertige `.deb`-Pakete benötigen kein Go)
 * **openssl** – wird vom Installationsskript für Secrets und optionale mTLS-Zertifikate benötigt
 * **certbot**, wenn TLS-Zertifikate automatisch von Let's Encrypt bezogen werden sollen
 

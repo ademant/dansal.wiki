@@ -32,6 +32,8 @@ Der Link führt zum Download einer Text-Datei, in der die Veranstaltungen maschi
 
 Alle Feeds können zeitgesteuert oder manuell neu eingelesen werden. Beim manuellen Einlesen erfolgt zunächst eine Vorschau. Wird darin ein Ort im Feed nicht automatisch zugeordnet, obwohl er in der Datenbank bereits existiert, kann die Zuordnung manuell korrigiert werden – der im Feed verwendete Ortsname wird dabei als Alias am Ort gespeichert, damit künftige Importe ihn automatisch wiedererkennen.
 
+**Importfenster und Wiederholungen.** Pro Feed-Quelle legt der Betreiber fest, wie weit der Import zurück- und vorausschaut: `max_past_days` (Standard 1 Tag) und `max_future_days` (Standard 365 Tage). Ältere oder fernere Termine werden nicht übernommen. Wiederholungsregeln (RRULE) werden höchstens bis `ical_max_occurrences` Termine je Serie ausgeklappt (Standard 500 in der API-Konfiguration). Ein Termin, dessen `SEQUENCE` älter ist als die bereits importierte Fassung, wird übersprungen. Ein Bild aus `IMAGE` oder `ATTACH` wird übernommen, wenn es erreichbar ist und höchstens 10 MB groß ist.
+
 ### Deduplikation
 
 Damit ein und dieselbe Veranstaltung nicht mehrfach angelegt wird (z. B. weil sie bei jedem Feed-Durchlauf erneut geliefert wird), wird sie stufenweise mit bereits vorhandenen Veranstaltungen abgeglichen. Sobald eine Stufe einen Treffer liefert, werden die weiteren Stufen nicht mehr geprüft:
