@@ -185,6 +185,38 @@ journalctl -u dansal@prod --since "5 min ago"
 journalctl -u dansal-web@prod -f
 ```
 
+**Nur Warnungen und Fehler anzeigen.** Jeder Logeintrag trägt eine journald-Priorität, die dem Schweregrad entspricht. Mit `-p` filtern:
+
+```bash
+# nur Fehler: fehlgeschlagene Anfragen, Jobs und Mails
+journalctl -u dansal@prod -p err --since today
+
+# Warnungen und Fehler: abgelehnte Anmeldungen, übersprungene Feed-Einträge, Limits
+journalctl -u dansal@prod -p warning --since today
+
+# alles, einschließlich Detailausgaben (nur bei Fehlersuche)
+journalctl -u dansal@prod -p debug --since "1 hour ago"
+```
+
+Welche Stufen geschrieben werden, legt `log_level` in der Konfiguration fest (Standard `info`):
+
+| Wert | Geschrieben werden |
+|---|---|
+| `debug` | alles, auch Einzelheiten je Anfrage, Login oder Mail |
+| `info` | Start, Admin-Aktionen, Feed-Ergebnisse (Standard) |
+| `warning` | Warnungen und Fehler |
+| `error` | nur Fehler |
+
+Der Wert steht oben in `config.yaml` (API), `web.yaml`, `webmin.yaml` bzw. `doc.yaml`, z. B.:
+
+```yaml
+log_level: warning
+```
+
+Nach einer Änderung den Dienst neu starten (`sudo systemctl restart dansal@prod`). Beim Start schreibt die Instanz die gewählte Stufe einmal ins Journal (`log level set: …`). Ein ungültiger Wert verhindert den Start; die Fehlermeldung erscheint dann auf der Konsole.
+
+Achtung: Vor dem Umstellen auf `warning` oder `error` prüfen, ob die Fehler der Instanz über `-p err` weiterhin erscheinen. Ein Zustand, der nur als Info protokolliert wird, fehlt dann in der Ausgabe.
+
 Häufige Ursachen, wenn ein Dienst nicht startet:
 * **Port bereits belegt** – ein anderer Prozess nutzt den konfigurierten Port (`ss -tlnp`)
 * **Konfigurationsdatei fehlt oder ist ungültig** – `config.yaml` muss existieren und `server.base_url` gesetzt haben
