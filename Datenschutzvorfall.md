@@ -62,7 +62,7 @@ Ziel ist, weiteren Schaden zu verhindern und Beweise zu sichern, **bevor** aufge
 
 ## 3. Bewertung: welche Daten sind betroffen?
 
-Welche Datenkategorien betroffen sind, bestimmt sowohl die Meldepflicht als auch deren Dringlichkeit. Die vollständige Inventarliste mit Aufbewahrungsstatus steht in [`COMPLIANCE_AUDIT.md` §2](https://github.com/ademant/dansal/blob/main/COMPLIANCE_AUDIT.md#2-personal-data-inventory) im Hauptrepository – diese Seite wiederholt sie nicht, sondern verweist darauf. Grobe Risikoeinordnung:
+Welche Datenkategorien betroffen sind, bestimmt sowohl die Meldepflicht als auch deren Dringlichkeit. Die vollständige Inventarliste mit Aufbewahrungsstatus steht in [`COMPLIANCE_AUDIT.md` §2](https://github.com/ademant/dansal/blob/main/docs/audits/COMPLIANCE_AUDIT.md#2-personal-data-inventory) im Hauptrepository – diese Seite wiederholt sie nicht, sondern verweist darauf. Grobe Risikoeinordnung:
 
 | Betroffene Kategorie (Beispiele) | Risiko |
 |---|---|
@@ -75,7 +75,7 @@ Fragen, die für die Meldung (Abschnitt 4) beantwortet sein müssen:
 
 * Welche Tabellen/Spalten waren betroffen, wie viele Datensätze (ungefähr reicht für die Erstmeldung)?
 * Wie lange war der Zugriff möglich (Zeitfenster), und ist er jetzt sicher beendet?
-* Ist eine Verschlüsselung/Pseudonymisierung wirksam geblieben (z. B. Passwort-Hashes, siehe [COMPLIANCE_AUDIT.md §2.4](https://github.com/ademant/dansal/blob/main/COMPLIANCE_AUDIT.md#24-authentication-quality-good-by-default))?
+* Ist eine Verschlüsselung/Pseudonymisierung wirksam geblieben (z. B. Passwort-Hashes, siehe [COMPLIANCE_AUDIT.md §2.4](https://github.com/ademant/dansal/blob/main/docs/audits/COMPLIANCE_AUDIT.md#24-authentication-quality-good-by-default))?
 * Sind Minderjährige oder sonst besonders schutzwürdige Personen betroffen?
 
 ## 4. Meldung
@@ -132,6 +132,6 @@ Art. 33(5) verlangt, dass jede Datenschutzverletzung dokumentiert wird – unabh
 
 ## Verwandte Themen
 
-* [`COMPLIANCE_AUDIT.md`](https://github.com/ademant/dansal/blob/main/COMPLIANCE_AUDIT.md) im Hauptrepository – vollständige Bestandsaufnahme aller personenbezogenen Daten und deren Aufbewahrung
+* [`COMPLIANCE_AUDIT.md`](https://github.com/ademant/dansal/blob/main/docs/audits/COMPLIANCE_AUDIT.md) im Hauptrepository – vollständige Bestandsaufnahme aller personenbezogenen Daten und deren Aufbewahrung
 * [Administration](Administration) – Log-Aufbewahrung, fail2ban, mTLS
 * [Spamschutz](Spamschutz) – die vorbeugenden Schutzschichten, die einen Vorfall von vornherein unwahrscheinlicher machen
