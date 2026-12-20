@@ -1,5 +1,6 @@
 Veranstaltungen können über verschiedene Pfade in die Datenbank gelangen:
 * regelmäßig über einen iCal-/JSON-Feed
+* von einem Fediverse-Konto (z. B. einer Mobilizon-Gruppe oder einer Gancio-Instanz), das Veranstaltungen veröffentlicht
 * einmalig über einen iCal-Link für eine einzelne Veranstaltung
 * direkter Push über die REST-API, z. B. durch ein WordPress-Plugin
 * manuelle Eingabe durch einen angemeldeten Nutzer
@@ -30,7 +31,9 @@ Der Link führt zum Download einer Text-Datei, in der die Veranstaltungen maschi
 6. Informationen, die dem Feed zugeordnet sind (Organisation, Tanzstil, Tags, Vorlage) werden in die Veranstaltung eingepflegt
 7. Je nach Ergebnis der Deduplikation wird eine neue Veranstaltung gespeichert, eine bestehende mit den Änderungen aus der Datei aktualisiert, oder der Eintrag zur manuellen Prüfung markiert
 
-Alle Feeds können zeitgesteuert oder manuell neu eingelesen werden. Beim manuellen Einlesen erfolgt zunächst eine Vorschau. Wird darin ein Ort im Feed nicht automatisch zugeordnet, obwohl er in der Datenbank bereits existiert, kann die Zuordnung manuell korrigiert werden – der im Feed verwendete Ortsname wird dabei als Alias am Ort gespeichert, damit künftige Importe ihn automatisch wiedererkennen.
+Alle Feeds können zeitgesteuert oder manuell neu eingelesen werden. Ein manueller Abruf läuft als Hintergrundauftrag, dessen Fortschritt die Verwaltungsseite abfragt; ein langsamer Feed blockiert so keine Anfrage. Beim manuellen Einlesen erfolgt zunächst eine Vorschau. Wird darin ein Ort im Feed nicht automatisch zugeordnet, obwohl er in der Datenbank bereits existiert, kann die Zuordnung manuell korrigiert werden – der im Feed verwendete Ortsname wird dabei als Alias am Ort gespeichert, damit künftige Importe ihn automatisch wiedererkennen.
+
+**Herkunft sichtbar.** Eine importierte Veranstaltung nennt ihre Quelle auf der Veranstaltungsseite, in den eigenen Feeds und im Fediverse – die Arbeit des ursprünglichen Veranstalters bleibt erkennbar.
 
 **Importfenster und Wiederholungen.** Pro Feed-Quelle legt der Betreiber fest, wie weit der Import zurück- und vorausschaut: `max_past_days` (Standard 1 Tag) und `max_future_days` (Standard 365 Tage). Ältere oder fernere Termine werden nicht übernommen. Wiederholungsregeln (RRULE) werden höchstens bis `ical_max_occurrences` Termine je Serie ausgeklappt (Standard 500 in der API-Konfiguration). Ein Termin, dessen `SEQUENCE` älter ist als die bereits importierte Fassung, wird übersprungen. Ein Bild aus `IMAGE` oder `ATTACH` wird übernommen, wenn es erreichbar ist und höchstens 10 MB groß ist.
 
@@ -40,9 +43,27 @@ Damit ein und dieselbe Veranstaltung nicht mehrfach angelegt wird (z. B. weil si
 
 1. **Eindeutige Kennung (UID)** – enthält der Feed-Eintrag eine eindeutige ID, wird zuerst danach gesucht
 2. **URL** – sonst wird nach einer bereits importierten Veranstaltung mit exakt derselben URL gesucht
-3. **Ort + Uhrzeit** – sonst, sofern der Ort erkannt wurde: dieselbe Örtlichkeit und ein Startzeitpunkt innerhalb von ±3 Stunden gelten als dieselbe Veranstaltung, unabhängig vom Titel (Titel ändern sich über die Zeit oft, z. B. von „Programm folgt" zu einer bestätigten Band-Ankündigung)
+3. **Ort + Uhrzeit** – sonst, sofern der Ort erkannt wurde: dieselbe Örtlichkeit und ein Startzeitpunkt innerhalb von ±3 Stunden. Der Titel zählt dabei bewusst kaum, denn er ändert sich über die Zeit oft (z. B. von „Programm folgt" zu einer bestätigten Band-Ankündigung). Automatisch zusammengeführt wird aber nur, wenn es eindeutig dieselbe Veranstaltung ist: dieselbe Feed-Quelle, oder ein anderer Feed mit gleichem bzw. ähnlichem Titel. Eine von Hand angelegte Veranstaltung oder ein fremder Feed mit ganz anderem Titel wird neu angelegt und beide werden zur Prüfung markiert – in einem Haus mit mehreren Sälen finden durchaus verschiedene Veranstaltungen gleichzeitig statt
 4. **Titel + Uhrzeit** – konnte der Ortsname nicht auf einen Ort in der Datenbank abgebildet werden (z. B. bei einer nur stadtweiten Angabe im Feed), wird stattdessen nach gleichem Titel und Startzeitpunkt innerhalb ±3 Stunden gesucht
-5. **Unsichere Fälle** – treffen auch diese Stufen nicht zu, wird die Veranstaltung neu angelegt, aber gemeinsam mit einer möglichen Dublette zur manuellen Prüfung markiert. Ein Administrator entscheidet dann über die vorhandene Zusammenführen-Funktion, ob beide Einträge zusammengehören
+5. **Unsichere Fälle** – treffen auch diese Stufen nicht zu, wird die Veranstaltung neu angelegt, aber gemeinsam mit einer möglichen Dublette zur manuellen Prüfung markiert
+
+Markierte Paare löst ein Administrator auf einer Vergleichsseite auf, die beide Einträge nebeneinander zeigt: zusammenführen (mit Wahl des überlebenden Eintrags), beide behalten, Datum/Raum/Ort korrigieren oder einen löschen. Ob ein Paar noch kollidiert, entscheidet überall dieselbe Regel; eine Korrektur von Hand löst die Markierung deshalb von selbst auf.
+
+### Freigabe vor Veröffentlichung (Review-Modus)
+
+Je Feed-Quelle lässt sich einstellen, ob neue Veranstaltungen **sofort** (Standard) oder **erst nach Prüfung** veröffentlicht werden. Im Prüfmodus bleiben sie unveröffentlicht; die Administratoren werden einmal je Durchlauf benachrichtigt und finden sie unter „Veranstaltungen → Wartet auf Prüfung“. Eine **Ablehnung** ist dauerhaft: Spätere Importe aktualisieren die Felder, veröffentlichen die Veranstaltung aber nie wieder. Ebenso veröffentlicht ein Feed-Update keine Veranstaltung erneut, die ein Administrator von Hand zurückgezogen hat.
+
+### Veranstaltungen, die aus der Quelle verschwinden
+
+Nach jedem erfolgreichen Abruf vergleicht dansal die kommenden Veranstaltungen der Quelle mit dem, was der Abruf geliefert hat. Fehlt eine Veranstaltung einmal, wird das nur notiert; fehlt sie auch beim nächsten erfolgreichen Abruf, greift die Einstellung der Quelle: **markieren** (Standard; Hinweis an die Administratoren und ein Kennzeichen „nicht mehr in der Quelle“) oder **absagen** (regulär, also auch mit Ankündigung in Telegram, Fediverse und Feeds). Gelöscht wird nie, und eine von Hand bearbeitete Veranstaltung wird nur markiert.
+
+Damit ein kaputter Feed nicht als Massenabsage gilt, wird die Prüfung übersprungen (mit Begründung im letzten Ergebnis der Quelle), wenn der Abruf nichts geliefert hat, ein Eintrag nicht importiert werden konnte oder weniger als die Hälfte des vorherigen Abrufs kam. Nicht als fehlend zählen außerdem Termine nach dem spätesten gelieferten Termin – viele Feeds zeigen nur die nächsten Wochen.
+
+## Fediverse-Konten als Quelle
+
+Statt eines Feeds kann auch ein Fediverse-Konto Quelle sein, das `Event`-Objekte veröffentlicht – etwa eine Mobilizon-Gruppe oder eine Gancio-Instanz. Ein Administrator trägt das Konto (`@name@server`) als Feed-Quelle vom Typ „Fediverse-Konto“ ein; der Account der zugeordneten Organisation folgt ihm daraufhin. Abgefragt wird nichts: Die `Create`-, `Update`- und `Announce`-Aktivitäten des Kontos werden beim Eintreffen wie ein Feed-Eintrag importiert – mit Deduplikation, Ortszuordnung, den Tags, der Vorlage, dem Zeitfenster und dem Review-Modus der Quelle. Ein `Delete` oder ein Entwurf zieht die Veranstaltung zurück.
+
+Damit nichts verloren geht, was vor dem Folgen oder während einer Störung veröffentlicht wurde, liest dansal zusätzlich die Outbox des Kontos: beim Anlegen, nach bestätigtem Folgen und danach regelmäßig (standardmäßig alle 24 Stunden). Weil eine Outbox seitenweise geliefert wird, gilt ein Fehlen dort nie als Löschung.
 
 ## REST API (Push statt Pull)
 
@@ -107,7 +128,11 @@ Diese Wege lassen sich auch kombinieren, da eine Vorlage selbst wiederum einer O
 
 Über die Vorschlagsseite wird der Besucher in einem sechsteiligen Formular durch die wichtigsten Angaben zu einer Veranstaltung geführt (Titel/Art, Datum/Eintritt, Ort/Raum, Details, Zeitplan, Kontakt). Da dieses Formular ganz ohne Konto erreichbar ist, ist es mehrschichtig gegen automatisierten Missbrauch abgesichert – siehe [Spamschutz](Spamschutz).
 
+Das Formular prüft Felder schon beim Ausfüllen (z. B. ergänzt es `https://` bei Webseiten), speichert den Zwischenstand im Browser und bietet an, ihn wiederherzustellen. Eine Füllstandsanzeige zeigt, wie vollständig der Vorschlag ist – dieselbe Anzeige sehen die Prüfenden in der Freigabe.
+
 Der Vorschlag ist unmittelbar nach dem Absenden für die Administratoren sichtbar und wird sofort benachrichtigt – eine Bestätigung per Klick ist dafür keine Voraussetzung mehr. Ist auf der Instanz E-Mail-Versand eingerichtet, ist eine funktionierende Adresse trotzdem Pflicht: Der Absender erhält darüber einen Link, mit dem sich der Vorschlag jederzeit selbst einsehen oder ändern lässt; dieser Link bleibt bis zur Veranstaltung gültig.
+
+**Neue Orte aus Vorschlägen.** Kennt dansal den angegebenen Ort nicht, legt der Vorschlag einen neuen an. Solche Orte werden bei der Freigabe markiert, und dansal bietet bestehende Orte in der Nähe oder mit ähnlichem Namen an. Wird einer davon gewählt, wird der neue Ort in ihn überführt (sein Name bleibt als Alias erhalten); sonst wird er bewusst behalten. So entstehen aus Vorschlägen keine doppelten Orte.
 
 Erst wenn ein Administrator die Veranstaltung tatsächlich veröffentlicht, wird die hinterlegte E-Mail-Adresse sofort gelöscht – sie hat ihren Zweck (Rate-Limiting und Versand des Bearbeitungslinks) dann erfüllt. Änderungen über den Bearbeitungslink müssen dabei jeweils erneut von einem Administrator freigegeben werden, damit darüber keine ungeprüften Spam-Links in Beschreibungstexten landen können.
 

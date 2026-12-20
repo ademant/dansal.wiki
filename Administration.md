@@ -162,6 +162,8 @@ make build                        # als normaler Benutzer – sudo hat kein go i
 sudo make deploy INSTANCE=prod    # installiert Binaries, startet die Dienste der Instanz neu
 ```
 
+Fertige `.deb`-Pakete (amd64, arm64) hängen an jedem [GitHub-Release](https://github.com/ademant/dansal/releases). Ein Release entsteht erst, wenn für den Versions-Tag die Qualitätsprüfungen und die vollständige Testreihe im Browser bestanden sind.
+
 ## Wartung über systemd-Timer
 
 Neben den vier Diensten aktiviert `setup-instance` fünf wiederkehrende Timer je Instanz:
@@ -175,6 +177,17 @@ Neben den vier Diensten aktiviert `setup-instance` fünf wiederkehrende Timer je
 | `dansal-mailcheck@<instanz>.timer` | wertet Postfix' Bounce-Log aus (siehe oben) |
 
 Status und Zeitplan eines Timers: `systemctl status dansal-backup@prod.timer` bzw. `systemctl list-timers`.
+
+## Datensicherung
+
+Der Timer `dansal-backup@<instanz>.timer` ruft `dansal_admin backup` auf und legt die Archive in `server.backup_dir` ab (Standard `/var/lib/dansal/<instanz>/backups/`). Ein Archiv enthält beide Datenbanken (`calendar.db`, `web.db`), die Konfiguration samt nginx- und systemd-Dateien der Instanz und die Bilder. Passwort-Hashes und TOTP-Geheimnisse werden standardmäßig herausgenommen; Schlüsseldateien sind nie enthalten.
+
+* **Arten** (`server.backup_mode`): `full` sichert alle Bilder; `incremental` nur die, die sich seit dem letzten Archiv geändert haben; `cumulative` die seit der letzten Vollsicherung. Die Datenbanken sind immer vollständig enthalten.
+* **Aufbewahrung** (`server.backup_keep`, Standard 14): Ältere Sicherungen werden gelöscht, eine Vollsicherung aber nur zusammen mit allen Archiven, die auf ihr aufbauen; `-1` behält alle. Fremde Dateien im Verzeichnis werden nie angefasst.
+* **Verschlüsselung mit Schlüsseldatei**: Das Installationsskript erzeugt `/etc/dansal/<instanz>/backup.key`; ist `server.backup_encryption_key_file` gesetzt, wird jedes Archiv sofort mit AES-256-GCM verschlüsselt und das Klartext-Archiv entfernt. **Die Schlüsseldatei selbst wird von dansal nicht gesichert** – geht sie verloren, ist keines dieser Archive mehr lesbar. Sie gehört an einen sicheren Ort getrennt von den Backups.
+* **Verschlüsselung mit öffentlichen Schlüsseln**: Alternativ werden die Archive für einen oder mehrere Empfänger verschlüsselt (`server.backup_encryption_public_key`, age- oder SSH-Schlüssel). Der Server kennt dann nur öffentliche Schlüssel; entschlüsselt wird mit den üblichen Werkzeugen (`age -d`) auf einem anderen Rechner. Nur in solchen Archiven lassen sich die Passwort-Hashes mit `backup_include_credentials` mitsichern.
+
+Wiederhergestellt wird mit `dansal_admin restore` (bzw. `password-restore` für verschlüsselte Archive), ohne Neustart. Ein ungetestetes Backup ist keins: Am sichersten wird regelmäßig in eine Wegwerf-Instanz zurückgespielt, nie in die laufende – das Vorgehen beschreibt der [Admin Guide](https://github.com/ademant/dansal/blob/main/docs/guides/ADMIN_GUIDE.md#restore-testing-1494-compliance-g13).
 
 ## Fehlerbehebung
 

@@ -44,8 +44,11 @@ Zusätzlich zu der oben genannten Ein-Vorgang-Regel gibt es klassische Zeitfenst
 * **Pinnwand & Co.**: standardmäßig 10 Anfragen pro 10 Minuten
 * **Ausprobieren eines iCal-Links** im Vorschlagsformular (Vorausfüllen aus einem Feed): eigenes, engeres Limit, da hier zusätzlich eine externe URL abgerufen wird
 * **Feed-Vorschlag**: eigene, noch engere Limits (standardmäßig 5 Vorschau-Abrufe bzw. 3 tatsächliche Einreichungen pro 10 Minuten), da auch hier bei jedem Versuch eine externe URL abgerufen wird
+* **Matrix-Raum einer Veranstaltung** anlegen lassen (erster Klick auf „Im Matrix-Chat besprechen“): höchstens 10 neue Räume pro IP-Adresse und Stunde, da jeder Klick einen Raum auf dem Homeserver erzeugt
 
 Diese Limits kommen zu den allgemeinen, in nginx konfigurierten Rate- und Verbindungslimits hinzu (siehe [Administration](Administration#nginx-als-reverse-proxy)) sowie zum Login-Limit für Passwort-Anmeldungen (standardmäßig 5 Versuche pro Minute), das zusätzlich über fail2ban bei wiederholten Fehlversuchen die IP-Adresse zeitweise sperrt.
+
+**Abgewiesene Absendeversuche.** Verhindern die Feldprüfungen eines Formulars das Absenden (Pflichtfeld leer, Adresse ungültig), meldet der Browser, welches Formular blockiert wurde und welche Felder mit welchem Problem (z. B. „leer“, „ungültig“), nie deren Inhalte. Der Server schreibt das ins Log; gedacht ist das, um Formulare zu finden, an denen echte Besucher scheitern, nicht als Spamabwehr.
 
 ## E-Mail-Versandbremse
 

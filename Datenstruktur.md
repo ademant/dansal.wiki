@@ -19,6 +19,7 @@ Daneben gibt es Zusatzobjekte, die einzelne Veranstaltungen erweitern oder ihre 
 * **iCal-/JSON-Quellen** – externe Feeds, aus denen Veranstaltungen automatisch importiert werden
 * **Vorlagen** – vorausgefüllte Angaben, um neue Veranstaltungen schneller anzulegen
 * **Serien** – mehrere gleichartige Veranstaltungen, die sich z. B. regelmäßige neue Termine teilen
+* **Sammlungen** – benannte, gefilterte Veranstaltungsansichten mit eigener Seite, Feeds, Widget und Bildschirmanzeige
 
 ---
 
@@ -33,6 +34,7 @@ Die Veranstaltung ist das zentrale Objekt, mit dem alle anderen Objekte verknüp
 * Webseite als Link
 * Organisation als Veranstalter
 * Ort (Gebäude oder – wenn vorhanden – gezielt ein einzelner Raum), inklusive Karteninformationen
+* Teilnahmeform: vor Ort, online oder hybrid; bei online/hybrid zusätzlich ein Link (Stream, Videokonferenz)
 
 **Status:**
 * *Veröffentlicht* – erscheint auf Karte und in Listen
@@ -71,12 +73,12 @@ An einem Ort finden über die Zeit viele Veranstaltungen statt, daher werden sei
 * Name / Kurzname
 * Adresse (Straße, PLZ, Ort, Land inkl. ISO-Code, Bundesland/Region)
 * Koordinaten zur Darstellung auf der Karte, im Hintergrund verknüpft mit der OpenStreetMap-ID
-* Barrierefreiheit: rollstuhlgerecht, Induktionsschleife, sehbehindertengerecht
+* Ausstattung und Barrierefreiheit: rollstuhlgerecht, Induktionsschleife, sehbehindertengerecht, rauchfrei, Ruheraum, Toiletten, Küche, Bar – jeweils dreiwertig: *ja*, *nein* oder *nicht angegeben*. „Nicht angegeben“ ist bewusst etwas anderes als „nein“: Fehlt die Angabe, weiß man es eben nicht. Ergänzend gibt es einen freien Hinweistext zur Barrierefreiheit
 * Parkplatzsituation, Bodenbelag, ob Straßenschuhe erlaubt oder verboten sind
 * Lageplan (bei mehreren Räumen) und weitere freie Zusatzinformationen
 * Zuordnung zu einer oder mehreren Organisationen
 
-Ein Ort wird zunächst als **Gebäude** angelegt; für die meisten Veranstaltungen reicht das bereits aus. Bei Häusern mit mehreren Sälen lassen sich zusätzlich einzelne **Räume** anlegen – das sind eigenständige Orte mit einer Eltern-Kind-Beziehung zum Gebäude. Jeder Raum ist zwingend einem Gebäude zugeordnet und kann sich bei Bodenbelag, Kapazität, Größe und Barrierefreiheit vom Gebäude unterscheiden; Adresse, Koordinaten und Parkplatzangaben übernimmt er automatisch vom übergeordneten Gebäude.
+Ein Ort wird zunächst als **Gebäude** angelegt; für die meisten Veranstaltungen reicht das bereits aus. Bei Häusern mit mehreren Sälen lassen sich zusätzlich einzelne **Räume** anlegen – das sind eigenständige Orte mit einer Eltern-Kind-Beziehung zum Gebäude. Jeder Raum ist zwingend einem Gebäude zugeordnet und kann sich bei Bodenbelag, Kapazität, Größe und Ausstattung vom Gebäude unterscheiden (die Ausstattung lässt sich direkt in der Raumliste je Raum umschalten); Adresse, Koordinaten und Parkplatzangaben übernimmt er automatisch vom übergeordneten Gebäude.
 
 Um die Räume auch visuell darzustellen, kann einem Gebäude ein Lageplan hinterlegt werden, auf dem die einzelnen Räume markiert werden. Das ist besonders bei Festivals mit parallel stattfindenden Workshops in mehreren Räumen hilfreich.
 
@@ -92,6 +94,8 @@ Als Bezeichnung wird bewusst „Organisation" statt „Verein" verwendet, da die
 * Social Media: Mastodon, Instagram, Facebook
 * Chat-Kanäle: Telegram, Signal, WhatsApp, Threema, Matrix, Mailingliste
 
+* Eigene Telegram-Gruppe für Ankündigungen und die Wahl, ob ihre Veranstaltungen auch über das Relay der Instanz geteilt werden (siehe [Veranstaltungsexport](Veranstaltungsexport))
+
 Einer Organisation können mehrere Nutzer zugewiesen werden, die dann Veranstaltungen, Orte und andere Objekte dieser Organisation anlegen und verändern dürfen. Ebenso können einer Organisation mehrere Orte zugewiesen werden – das hat zur Folge, dass diese Orte ebenfalls von den Nutzern der Organisation verwaltet werden können.
 
 ## Musiker
@@ -106,6 +110,9 @@ Fehlen Musiker, heißt das nicht automatisch, dass keine Live-Musik gespielt wir
 * Webseite, Kontakt-E-Mail
 * Social Media & Streaming: Mastodon, Instagram, Facebook, Soundcloud, Spotify, Deezer
 * Externe IDs, die über ein Suchfeld ermittelt und zugewiesen werden können: MusicBrainz-ID, Wikidata-ID, Discogs-ID
+* Namensvarianten (z. B. „Foo and Bar“ für „Foo & Bar“): sie dienen nur dem Wiedererkennen beim Import und im Vorschlagsformular, angezeigt wird immer der Hauptname
+
+Entstehen trotzdem zwei Datensätze für dieselbe Gruppe, führt ein Administrator sie zusammen: Wo beide verschiedene Werte haben, wählt er je Feld; Veranstaltungen, Zeitplaneinträge, Serien und Links wandern zum verbleibenden Eintrag, und der Name des anderen bleibt als Variante erhalten. Organisationen lassen sich auf dieselbe Weise zusammenführen.
 
 ## Anleiter
 
@@ -164,4 +171,10 @@ Vorlagen enthalten einen reduzierten Umfang an Veranstaltungsdaten. Sie erleicht
 
 Terminserien gehen über Vorlagen hinaus. Die einzelnen Veranstaltungen einer Serie bleiben vollkommen eigenständige Datensätze; in der Serie selbst werden lediglich gemeinsame Vorgaben wie Ort und Uhrzeit hinterlegt. Aus einer Serie heraus lässt sich ein neuer Termin mit wenigen Klicks anlegen, wozu meist nur noch ein Datum eingetragen werden muss.
 
+Eine Serie speichert bewusst **keine Wiederholungsregel**. Für Besucher gibt es nur einen frei formulierten Rhythmus („jeden 2. und 4. Donnerstag, außer an Feiertagen“). Beim Anlegen hilft eine Regel („jeden 2. Donnerstag“, „alle 3 Wochen freitags“, auf Wunsch ohne gesetzliche Feiertage), die Datumsliste zu füllen; die erzeugten Termine sind danach gewöhnliche, einzeln änderbare Veranstaltungen. Eine Ausnahme wie „außer an Feiertagen“ ist damit automatisch richtig: Der Termin wird einfach nicht angelegt oder abgesagt.
+
 Über die Serienverwaltung lassen sich die Beschreibungen der einzelnen Termine besonders schnell pflegen – praktisch, um z. B. das Thema jedes einzelnen Lernabends einer Kursreihe zu planen. Zusätzlich kann ein anonymer Bearbeitungslink erzeugt werden, mit dem z. B. eine Gruppe gemeinsam die Beschreibungen einzelner Termine pflegen kann: Jedes Mitglied sucht sich einen Termin aus und gestaltet ihn inhaltlich, ohne dass dafür ein eigenes Benutzerkonto nötig ist.
+
+### Sammlungen
+
+Eine Sammlung ist eine von Administratoren angelegte Veranstaltungsansicht mit Namen und Kurzadresse (`/c/<slug>`). Sie speichert nur einen Filter – Tags mit Ausschlüssen, Organisationen mit Ausschlüssen, Orte samt Räumen, Feed-Quellen, Umkreis oder Kartenausschnitt, Länder/Regionen und einen Vorschauzeitraum –, keine Liste von Veranstaltungen. Neue passende Veranstaltungen erscheinen also von selbst. Wo die Sammlung überall genutzt werden kann, steht unter [Veranstaltungsexport](Veranstaltungsexport#sammlungen).
